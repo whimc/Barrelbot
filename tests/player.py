@@ -257,12 +257,20 @@ def interactions(s):
         from menus import menus
         from bounds import bounds
         from cloning import cloning
+        from collisions import collisions
+        from identity import identity
+        from diagnostics import diagnostics
+        from chunks import chunks
         menus(s, player)
         # The wand has now selected the original and renamed it through the book UI.
         label_at(s, 8, 10, "Pilot's course", "Run", selected=True)
         label_at(s, 20, 10, "Pilot's course", "Run")
         bounds(s, player)
         cloning(s)
+        collisions(s)
+        identity(s)
+        diagnostics(s)
+        chunks(s)
     finally:
         player.socket.shutdown(socket.SHUT_RDWR)
         player.close()

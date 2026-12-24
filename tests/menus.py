@@ -66,7 +66,8 @@ def check_book(s):
     s.check("Dev Book clone and maintenance links",
             *(command(4, "dev/" + key) for key in
               ("clone/preview_puzzle", "clone/paste_puzzle", "cascade_clone", "clone/preview_cascade",
-               "clone/paste_cascade", "propagate_changes", "clone/undo", "puzzle_registry_status")),
+               "clone/paste_cascade", "review_updates", "propagate_changes", "clone/undo",
+               "clone_status", "puzzle_registry_status")),
             action(8, f"/execute positioned ~ ~-1 ~ run function {BB}dev/repair_barrelbot_here", copy=True),
             *(command(8, "dev/" + key, copy=True) for key in
               ("repair_puzzle_bounds", "delete_bot", "delete_function", "delete_puzzle")))

@@ -1,3 +1,7 @@
+execute if data entity @s Passengers[{Tags:["whimc.edit_mode"]}] run return 0
+execute at @s unless block ~ ~ ~ #minecraft:buttons run return 0
+execute at @s align xyz store result score $anchor_count whimc.dummy if entity @e[tag=whimc.barrelbot.puzzle_manager,dx=0,dy=0,dz=0]
+execute unless score $anchor_count whimc.dummy matches 1 run return 0
 data remove storage whimc:clone source_bounds
 execute on passengers run data modify storage whimc:clone source_bounds set from entity @s data.bounding_box
 execute unless data storage whimc:clone source_bounds.min_x run return 0

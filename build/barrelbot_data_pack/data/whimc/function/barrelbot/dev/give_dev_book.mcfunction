@@ -45,8 +45,10 @@ give @s written_book[minecraft:custom_name={text:'Barrelbot Dev Book',color:'#FF
     {"text":"Cascade Clone\n","color":"blue","click_event":{"action":"run_command","command":"/function whimc:barrelbot/dev/cascade_clone"}},\
     {"text":"Preview Cascade\n","color":"blue","click_event":{"action":"run_command","command":"/function whimc:barrelbot/dev/clone/preview_cascade"}},\
     {"text":"Paste Cascade\n","color":"blue","click_event":{"action":"run_command","command":"/function whimc:barrelbot/dev/clone/paste_cascade"}},\
+    {"text":"Review Updates\n","color":"blue","click_event":{"action":"run_command","command":"/function whimc:barrelbot/dev/review_updates"}},\
     {"text":"Propagate Changes\n","color":"blue","click_event":{"action":"run_command","command":"/function whimc:barrelbot/dev/propagate_changes"}},\
     {"text":"Undo Last Clone\n","color":"blue","click_event":{"action":"run_command","command":"/function whimc:barrelbot/dev/clone/undo"}},\
+    {"text":"Clone Status\n","color":"blue","click_event":{"action":"run_command","command":"/function whimc:barrelbot/dev/clone_status"}},\
     {"text":"Puzzle Registry\n","color":"blue","click_event":{"action":"run_command","command":"/function whimc:barrelbot/dev/puzzle_registry_status"}},\
     {"text":"Contents\n","color":"blue","click_event":{"action":"change_page","page":1}}]},\
   {text:"Blocks\n",extra:[\

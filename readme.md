@@ -63,13 +63,21 @@ Choose **Toggle Size Editor**. Right-click a solid yellow corner, move it by loo
 
 Use **Assign Puzzle Name** and **Set Success Condition** on the button. Stock the Instructor and save the supplies with **Dev Book → Puzzle → Set Puzzle Items**. The [teacher guide](docs/guide.md#build-a-puzzle) covers item returns, locked programs, dispenser bots and per-bot goals.
 
+### Check a puzzle before editing
+
+Choose **Dev Book → Puzzle → Inspect Puzzle**, or hold the wand and use **F → Inspect linked puzzle**. The report shows the world, button coordinates, state, goal, bounds and contents. Here **First Steps #2** is stopped. Its source is **#1** at **12 200 8**. Both have type **1**, which is why they share a name.
+
+<img src="docs/images/inspect-puzzle.png" width="800" alt="Two First Steps puzzles. The Dev Book report identifies copy 2, its source 1, the bounds and goal, one bot and one Instructor.">
+
+If two worlds reuse a number, open **Clone → Puzzle Registry** to compare their locations. Investigate any missing ID, overlapping button or unexpected source before editing. [Read the troubleshooting guide](docs/guide.md#diagnose-a-puzzle).
+
 ### Preview and copy a course
 
 Select the source, stand where the new button should go and choose **Dev Book → Clone → Preview Puzzle**. Step back to check the gold outline. The preview lasts eight seconds and leaves the terrain unchanged.
 
 <img src="docs/images/clone-preview.png" width="720" alt="The proposed copy is outlined in gold on the left. The original First Steps puzzle is on the right. Chat shows the proposed coordinates.">
 
-Return to the intended button location and choose **Paste Puzzle**. **Cascade Clone** lays out a grid for a class. Each copy gets its own number. **Undo Last Clone** can restore the most recent new paste before another successful paste, reload or restart. **Propagate Changes** overwrites linked copies and cannot be undone. [Check the space requirements and backup steps](docs/guide.md#make-classroom-copies) first.
+Return to the intended button location and choose **Paste Puzzle**. **Cascade Clone** lays out a grid for a class. Each copy gets its own number. **Undo Last Clone** can restore the most recent new paste before another successful paste, reload or restart. To update existing copies, select the original and open **Clone → Review Updates**. Check the candidate numbers and coordinates. **Propagate Changes** overwrites matching copies and cannot be undone. **Clone Status** shows the progress or final counts and why a location was skipped. [Check the space requirements and backup steps](docs/guide.md#make-classroom-copies) first.
 
 ## Upgrade an existing world
 

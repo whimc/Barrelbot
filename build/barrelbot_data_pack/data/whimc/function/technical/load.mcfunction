@@ -41,6 +41,9 @@ data modify storage whimc:const text.barrelbot.start set value {text:"Run",color
 data modify storage whimc:const text.barrelbot.stop set value {text:"Reset",color:"#FF5555",bold:true}
 function whimc:barrelbot/editor/edit_wand/edit_mode/pages/register_pages
 execute unless data storage whimc:storage puzzle_names run data modify storage whimc:storage puzzle_names set value []
+# Pre-v16 rows have no world or manager UUID. Archive the old cache once.
+# Rebuild from actual managers, never propagate blindly to old coordinates.
+execute if data storage whimc:storage puzzle_instances[0] unless data storage whimc:storage puzzle_instances[].dimension run function whimc:barrelbot/puzzle_instance/archive
 execute unless data storage whimc:storage puzzle_instances run data modify storage whimc:storage puzzle_instances set value []
 scoreboard objectives add whimc.const dummy
 scoreboard players set #16 whimc.const 16

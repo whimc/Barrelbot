@@ -8,8 +8,8 @@ The repeatable suite uses synthetic puzzles and a local protocol player. The com
 | --- | --- |
 | 1.20.4 on Java 21 and 26.3 on Java 25 | All 22 shared cases passed on both. The original logged `Display entityNot a string` during setup. The 26.3 pack ran without that error. |
 | GitHub Actions GameTest | 35 cases on the packaged data pack, including the 22 shared cases. |
-| Dedicated servers | All 148 checks passed on vanilla 26.3 and on a clean Paper 26.3-273 server with no plugins. Each run included the 35 shared GameTest cases and logged zero server errors. |
-| Rendered 26.3 client | Checked [instruction icons and hover text](images/palette.png), the [wand, bot face, selected name, number and handles](images/yellow-editor.png) and the [gold preview](images/clone-preview.png) in a disposable course. |
+| Dedicated servers | All 196 checks passed on vanilla 26.3 and on a clean Paper 26.3-273 server with no plugins. Each run included the 35 shared GameTest cases and logged zero server errors. |
+| Rendered 26.3 client | Checked [instruction icons and hover text](images/palette.png), the [wand, bot face, selected name, number and handles](images/yellow-editor.png) the [gold preview](images/clone-preview.png) and the [inspection report](images/inspect-puzzle.png) in a disposable course. |
 | Direct world upgrade | Six pre-upgrade checks, then nine post-upgrade checks, including a named function and restoring an empty Instructor from old saved items. |
 | Resource pack ZIP | The 26.3 client loaded and baked 72 custom models including all 70 original mappings. It selected those models and eight vanilla fallbacks in default, GUI and fixed contexts and decoded three animated faces. |
 
@@ -23,6 +23,10 @@ The connected player sends packets for placement, button use, swapping hands, mo
 | [Menus](../tests/menus.py) | Opens all nine wand pages, checks all 19 instruction grants and five building items, inspects Dev Book navigation and command components, applies all puzzle and bot goals, tests locks and opens both previews. |
 | [Bounds](../tests/bounds.py) | Grabs both handles, walks and turns to move them, crosses an axis, checks saved bounds under raised floors and low ceilings, and verifies that closing removes the overlay and leaves a neighbor untouched. |
 | [Cloning](../tests/cloning.py) | Checks preview shapes and expiry, single and signed grid pastes, inventory restoration, protection against changed copies, partial undo and retry, and source links for new and legacy puzzles. |
+| [Overlapping areas](../tests/collisions.py) | Protects adjacent footprints, undo space and detached markers. Exercises valid expansion, unsafe shrinking, historical extra markers and a changed source identity. |
+| [World identity](../tests/identity.py) | Creates an Overworld and Nether button at the same coordinates with a shared number. Verifies review, rejection, exact unregister, undo retry and stale player selections. |
+| [Diagnostics](../tests/diagnostics.py) | Tests selection, missing IDs, mixed goals, duplicate and stale records, and preservation of registry and player state. |
+| [Unloaded chunks](../tests/chunks.py) | Pastes across four initially unloaded chunks at negative coordinates, unloads them again, then propagates and verifies both corners and the target ID. Timeout checks simulate a missing chunk and advance the counter. |
 
 The rendered check is separate from the automated client model test. The suite does not click every Dev Book link in the GUI, verify the system clipboard or simulate a class of concurrent players. Treat a plugin-enabled server and your current course as separate rollout checks.
 

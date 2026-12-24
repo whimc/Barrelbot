@@ -104,6 +104,27 @@ The 26.3 menus and command arguments have changed. Use the examples above. The [
 
 </details>
 
+## Diagnose a puzzle
+
+Get a fresh book with `/function whimc:barrelbot/dev/give_dev_book` after installing an update. Old books retain their original pages. Select the button with the wand or stand beside it and use **Puzzle → Link to Puzzle**. Open chat to scroll through reports and click their links.
+
+| Dev Book action | What to check |
+| --- | --- |
+| **Puzzle → Inspect Puzzle** | Confirm the name, world, button coordinates, puzzle number, state and goal. The report identifies whether the exact linked button was found. A nearest-button or unconfirmed match is for diagnosis only. Reselect before editing. |
+| **Clone → Puzzle Registry** | Compare loaded managers and registered locations. Look for duplicate IDs, stale entries, missing data and multiple managers on one button. The detailed scan covers the nearest 512 managers here and the first 512 records across worlds. Totals include all records. Up to five examples give coordinates. |
+| **Clone → Review Updates** | Check the selected source and the candidate copies in this world. The list distinguishes explicit links and legacy matches, flags registered ID conflicts and shows whether the button chunk is loaded. The first eight appear in chat. Use the link for the full list. This step neither loads destinations nor changes blocks. |
+| **Clone → Clone Status** | Read the current or most recent server-wide job, dimension, source when applicable, counts and last skipped position. Use the link for additional skips. A preview does not replace the last job. |
+
+![Inspect Puzzle identifies First Steps number 2 as a copy of number 1 and lists both button locations](images/inspect-puzzle.png)
+
+### Interpret the report
+
+- **Puzzle ID** is the number of one instance. **Type** groups boards that share a name. **Explicit source** identifies the parent of a copy. A missing parent can indicate an original or an older copy. Never use a shared name alone to identify a source.
+- **Loaded** means the server can currently see a manager. **Registered** means the pack remembers a location. A registered but unloaded board can still receive an update. A stale entry means a loaded location did not match its record. Inspect the site on a backup before changing IDs.
+- **Duplicate number** means more than one loaded or registered manager claims an ID. A copied world can cause this even when the block coordinates match. The pack keeps both records and blocks ambiguous writes. Confirm which world and scoreboard belong together. It never renumbers existing puzzles to guess the intended relationship.
+- **Storage markers** hold the puzzle settings. An older button can have extra detached markers. Inspect uses the attached marker. A linked update can leave unscored, detached metadata untouched at that exact button when it has the old matching footprint or only goal data. A separate button, scored marker or different footprint still blocks the write.
+- **Bots** counts ordinary bots inside the loaded bounds. **Linked** counts those already assigned to this puzzle. New bots can be unlinked until the first run. Check the dimensions and missing IDs if the counts still differ after a run. For an incomplete chunk scan, load the area before trusting the counts. Inspection checks up to 256 chunks without forcing any to load.
+
 ## Make classroom copies
 
 **Back up the world first.** Stop the puzzles, select the source and inspect its bounds. A paste can overwrite the whole destination, including containers. Keep the source and destination in the same dimension.
@@ -118,7 +139,14 @@ The 26.3 menus and command arguments have changed. Use the examples above. The [
 
 **Undo Last Clone** restores terrain and container contents for your latest successful single or grid paste. Use it before another successful paste, a data pack reload or a server restart. It skips running or changed copies, expired snapshots and obstructed locations. You can retry skipped locations. Check chat for any copy that could not be recorded.
 
-**Propagate Changes** replaces linked copies with the selected source. **Undo does not reverse propagation.** Visit older copies to register them, check **Dev Book → Clone → Puzzle Registry** and verify the selected source number. Use **Clone → Propagate Changes** or the equivalent on the scanned button. New copies record their direct source. In a legacy world, a newer instance with the same type and no saved parent can be treated as a copy of an older original. The first successful update records that link. Test on a backup before using this on a class set.
+### Update existing copies
+
+1. Stop the source and copies, close the size editor and back up the world. Visit older buttons once after upgrading. The new registry archives older location lists without a world identifier. It records the dimension, coordinates, manager identity, bounds and source when it sees each button.
+2. Open **Clone → Review Updates**. A newer board with the same type and no saved parent can be a legacy candidate for an older original. Check those matches before continuing. If a candidate is unexpected, stop here. The list is advisory and the pack rechecks the destination at write time.
+3. Choose **Clone → Propagate Changes**. The update keeps the destination number and records the source number and entity identity. **Undo cannot reverse propagation.** A new paste cannot replace an existing puzzle. To replace a linked board, the updated area must cover the old copy completely without crossing another puzzle’s boundary.
+4. Read **Clone Status**. A batch can succeed at some locations and skip others. Resolve conflicts on a backup and inspect again before retrying. If the source shrank, restore its previous extent or create a fresh copy in a clear area.
+
+The server waits for every required chunk to be loaded on two consecutive ticks. A location times out after 600 ticks, about 30 seconds at normal speed. The pack reports the missing chunk and releases tickets it added. Existing force-loads stay in place. If undo times out, reload the area and retry before another successful paste or restart.
 
 ## Classroom privacy
 
