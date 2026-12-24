@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Pack checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Check pack references, models, textures and archive contents
+        run: |
+          python -m compileall -q scripts tests
+          python scripts/package_release.py
+          python scripts/check_packs.py
+          python scripts/check_resources.py
+      - name: Run the packaged data pack in Minecraft 26.3 GameTest
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar \
+            --output "$RUNNER_TEMP/server.jar"
+          echo "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64  $RUNNER_TEMP/server.jar" | sha256sum --check
+          python tests/gametest.py --jar "$RUNNER_TEMP/server.jar" --pack dist/barrelbot_data_pack_v*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: barrelbot-packs
+          path: dist/*.zip
+          if-no-files-found: error

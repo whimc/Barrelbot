@@ -1,6 +1,9 @@
 function whimc:barrelbot/functions/iterate
 scoreboard players set $end_found whimc.dummy 0
 function whimc:barrelbot/bot/grab_slot
+execute if data storage whimc:storage {current_step: {instruction: "counter_loop"}} run scoreboard players add $code_block_depth whimc.dummy 1
+execute if data storage whimc:storage {current_step: {instruction: "if_block"}} run scoreboard players add $code_block_depth whimc.dummy 1
+execute if data storage whimc:storage {current_step: {instruction: "if_not_block"}} run scoreboard players add $code_block_depth whimc.dummy 1
 execute if data storage whimc:storage {current_step: {instruction: "loop"}} run scoreboard players add $code_block_depth whimc.dummy 1
 execute if data storage whimc:storage {current_step: {instruction: "if"}} run scoreboard players add $code_block_depth whimc.dummy 1
 execute if data storage whimc:storage {current_step: {instruction: "end_code_block"}} run scoreboard players remove $code_block_depth whimc.dummy 1

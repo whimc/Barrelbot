@@ -1,3 +1,5 @@
+execute store result storage kmc:macro id int 1 run scoreboard players get @s kmc.id
+function kmc.ui:int/ensure_player with storage kmc:macro
 function kmc:api/player_storage/read
 data modify storage kmc:io player.kmc.ui.Hotbar set value []
 data modify storage kmc:io player.kmc.ui.Hotbar append from entity @s Inventory[{Slot:0b}]

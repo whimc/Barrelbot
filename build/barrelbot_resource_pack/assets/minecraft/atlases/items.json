@@ -38,46 +38,6 @@
     },
     {
       "type": "single",
-      "resource": "whimc:barrelbot/faces/top"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/faces/side"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/faces/neutral"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/faces/happy"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/faces/short_circuited"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/faces/dispenser/neutral"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/block/barrelbot_bottom"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/block/barrelbot_side"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/block/barrelbot_front"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/block/barrelbot_top"
-    },
-    {
-      "type": "single",
       "resource": "kmc.ui:prompt_0"
     },
     {
@@ -294,15 +254,11 @@
     },
     {
       "type": "single",
-      "resource": "whimc:barrelbot/faces/instructor/neutral"
+      "resource": "whimc:barrelbot/ui/instructions/infinite_loop"
     },
     {
       "type": "single",
-      "resource": "whimc:barrelbot/faces/instructor/side"
-    },
-    {
-      "type": "single",
-      "resource": "whimc:barrelbot/faces/instructor/top"
+      "resource": "whimc:barrelbot/ui/instructions/end_code_block"
     }
   ]
 }

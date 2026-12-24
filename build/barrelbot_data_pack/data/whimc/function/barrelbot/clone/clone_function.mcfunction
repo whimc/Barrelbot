@@ -1,7 +1,6 @@
-data modify storage whimc:storage function_id set from entity @s data.id
-execute at @s positioned ~ ~1 ~ store success score #locked whimc.dummy if entity @e[type=item_display, limit=1, sort=nearest, tag=whimc.function_display.locked]
-execute at @s positioned ~ ~1 ~ run data modify storage whimc:storage display_item set from entity @e[type=item_display, limit=1, sort=nearest] item
-execute at @s positioned ~ ~1.35 ~ run data modify storage whimc:storage text_display set from entity @e[type=text_display, limit=1, sort=nearest] text
+execute at @s positioned ~ ~1 ~ store success score #locked whimc.dummy if entity @e[type=item_display, limit=1, sort=nearest, distance=..0.01, tag=whimc.function_display.locked]
+execute at @s positioned ~ ~1 ~ run data modify storage whimc:storage display_item set from entity @e[type=item_display, tag=whimc.function_display, limit=1, distance=..0.01] item
+execute at @s positioned ~ ~1.35 ~ run data modify storage whimc:storage text_display set from entity @e[type=text_display, tag=whimc.barrelbot.function_text, limit=1, distance=..0.01] text
 execute store result score $bot_offset_x whimc.dummy run data get entity @s Pos[0]
 execute store result score $bot_offset_y whimc.dummy run data get entity @s Pos[1]
 execute store result score $bot_offset_z whimc.dummy run data get entity @s Pos[2]

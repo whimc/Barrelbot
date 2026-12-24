@@ -252,6 +252,20 @@
           "type": "minecraft:model",
           "model": "whimc:barrelbot/ui/instructions/if_not_block"
         }
+      },
+      {
+        "threshold": 130037,
+        "model": {
+          "type": "minecraft:model",
+          "model": "whimc:barrelbot/ui/instructions/infinite_loop"
+        }
+      },
+      {
+        "threshold": 130038,
+        "model": {
+          "type": "minecraft:model",
+          "model": "whimc:barrelbot/ui/instructions/end_code_block"
+        }
       }
     ]
   }

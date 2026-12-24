@@ -1,0 +1,143 @@
+"""Run Barrelbot in a fresh local vanilla world with no dependencies beyond Java and Python."""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import queue
+import shutil
+import socket
+import subprocess
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+from gameplay import puzzles
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Server:
+    def __init__(self, directory, jar, classic):
+        self.classic = classic
+        self.messages = queue.Queue()
+        self.log = []
+        self.results = {}
+        with socket.socket() as probe:
+            probe.bind(("127.0.0.1", 0))
+            self.port = probe.getsockname()[1]
+        (directory / "server.properties").write_text(
+            f"server-ip=127.0.0.1\nserver-port={self.port}\n"
+            "online-mode=false\nwhite-list=true\nnetwork-compression-threshold=-1\n"
+            "pause-when-empty-seconds=-1\nview-distance=3\nsimulation-distance=3\n"
+            "spawn-protection=0\nlevel-seed=341\ndifficulty=peaceful\n"
+        )
+        self.process = subprocess.Popen(
+            ["java", "-Xmx1500M", "-jar", str(jar.resolve()), "nogui"],
+            cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True, errors="replace",
+        )
+        threading.Thread(target=self._reader, daemon=True).start()
+
+    def _reader(self):
+        for line in self.process.stdout:
+            self.log.append(line.rstrip())
+            self.messages.put(line)
+        self.messages.put(None)
+
+    def send(self, *commands):
+        self.process.stdin.write("\n".join(commands) + "\n")
+        self.process.stdin.flush()
+
+    def wait(self, token, timeout=20):
+        until = time.monotonic() + timeout
+        output = []
+        while time.monotonic() < until:
+            try:
+                line = self.messages.get(timeout=until - time.monotonic())
+            except queue.Empty:
+                break
+            if line is None:
+                break
+            output.append(line)
+            if token in line:
+                return "".join(output)
+        raise RuntimeError(f"Server stopped or timed out waiting for {token!r}")
+
+    def batch(self, *commands):
+        self.send(*commands, "say BARRELBOT_READY")
+        return self.wait("BARRELBOT_READY")
+
+    def check(self, name, *conditions):
+        """Require positive server feedback for every assertion, including 'unless'."""
+        if name in self.results:
+            raise ValueError(f"Duplicate test name {name}")
+        commands = [f"execute {cond} run say BB_PASS_{i}!" for i, cond in enumerate(conditions)]
+        output = self.batch(*commands)
+        failures = [cond for i, cond in enumerate(conditions) if f"BB_PASS_{i}!" not in output]
+        self.results[name] = not failures
+        print(("FAIL" if failures else "PASS"), name, *failures, flush=True)
+
+    def close(self):
+        if self.process.poll() is None:
+            with contextlib.suppress(BrokenPipeError):
+                self.send("stop")
+            try:
+                self.process.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jar", required=True, type=Path, help="Official vanilla server JAR")
+    parser.add_argument("--eula", required=True, type=Path, help="Your existing server eula.txt")
+    parser.add_argument("--pack", type=Path, default=ROOT / "build/barrelbot_data_pack")
+    parser.add_argument("--classic", action="store_true", help="Run shared cases against 1.20.4")
+    parser.add_argument("--log", type=Path, help="Optional path to the disposable server log")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="barrelbot-") as temp:
+        world = Path(temp)
+        shutil.copyfile(args.eula, world / "eula.txt")
+        packs = world / "world/datapacks"
+        packs.mkdir(parents=True)
+        if args.pack.is_dir():
+            shutil.copytree(args.pack, packs / "barrelbot")
+        else:
+            shutil.copyfile(args.pack, packs / "barrelbot.zip")
+        server = Server(world, args.jar, args.classic)
+        try:
+            server.wait("Done (", 120)
+            expected = "1.20.4" if args.classic else "26.3"
+            if not any(f"Starting minecraft server version {expected}" in line for line in server.log):
+                raise RuntimeError(f"Expected vanilla server {expected}")
+            server.batch("forceload add 0 0 31 31", "whitelist add barreltester")
+            for _ in range(100):
+                if "CHUNKS_OK" in server.batch("execute if loaded 1 200 1 if loaded 29 200 29 run say CHUNKS_OK"):
+                    break
+            else:
+                raise RuntimeError("Test chunks did not load")
+            puzzles(server)
+            if not args.classic:
+                from player import interactions
+                interactions(server)
+        except Exception:
+            print("\n".join(server.log[-25:]))
+            raise
+        finally:
+            server.close()
+            if args.log:
+                args.log.write_text("\n".join(server.log) + "\n")
+        errors = [line for line in server.log if "/ERROR]" in line or "Failed to load function" in line
+                  or "Unknown or incomplete command" in line or "<--[HERE]" in line
+                  or "Couldn't load tag" in line or "Failed to parse" in line]
+        for message in errors[:15]:
+            print(message)
+        passed = sum(server.results.values())
+        print(f"{passed}/{len(server.results)} cases passed, {len(errors)} server errors")
+        return int(bool(errors) or passed != len(server.results) or server.process.returncode != 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

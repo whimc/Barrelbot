@@ -1,13 +1,7 @@
 {
   "pack": {
-    "min_format": [
-      75,
-      0
-    ],
-    "max_format": [
-      75,
-      0
-    ],
-    "description": "WHIMC Barrelbot Pack\nAuthor: Kobe Duda\nMinecraft 1.21.11"
+    "min_format": [97, 1],
+    "max_format": [97, 1],
+    "description": "WHIMC Barrelbot • Kobe Duda • Minecraft Java 26.3"
   }
 }

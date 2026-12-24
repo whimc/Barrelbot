@@ -7,7 +7,7 @@ execute if score @s whimc.barrelbot.push_count matches 1.. run function whimc:ba
 execute at @s as @e[type=item_display, tag=whimc.execution_display_cursor, predicate=whimc:barrelbot/match_bot_id, scores={whimc.barrelbot.display_layer=0}] run function whimc:barrelbot/display/update_cursor
 execute unless data storage whimc:storage marker_data.stack[] run return 0
 function whimc:barrelbot/bot/grab_slot
-function whimc:barrelbot/instructions/general/execute_instruction with storage whimc:storage current_step
+execute if data storage whimc:storage current_step.instruction run function whimc:barrelbot/instructions/general/execute_instruction with storage whimc:storage current_step
 execute store result score $step whimc.dummy run data get storage whimc:storage marker_data.stack[-1].step
 execute store result storage whimc:storage marker_data.stack[-1].step int 1 run scoreboard players add $step whimc.dummy 1
 function whimc:barrelbot/functions/check_step_out

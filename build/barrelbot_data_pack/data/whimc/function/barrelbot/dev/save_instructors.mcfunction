@@ -1,0 +1,2 @@
+$execute unless entity @e[type=item_display,tag=whimc.instructor,x=$(min_x),y=$(min_y),z=$(min_z),dx=$(vol_x),dy=$(vol_y),dz=$(vol_z)] run tellraw @s {text:"Place an Instructor inside the puzzle bounds first.",color:"yellow"}
+$execute as @e[type=item_display,tag=whimc.instructor,x=$(min_x),y=$(min_y),z=$(min_z),dx=$(vol_x),dy=$(vol_y),dz=$(vol_z)] at @s if block ~ ~ ~ #minecraft:shulker_boxes run function whimc:barrelbot/no_smuggle/define_items

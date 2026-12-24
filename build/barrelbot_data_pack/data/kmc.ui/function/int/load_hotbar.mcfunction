@@ -17,4 +17,6 @@ item replace entity @s hotbar.7 with minecraft:air
 execute if data storage kmc:io player.kmc.ui.Hotbar[{Slot: 7b}] run function kmc.ui:int/load_hotbar/nested_execute_7
 item replace entity @s hotbar.8 with minecraft:air
 execute if data storage kmc:io player.kmc.ui.Hotbar[{Slot: 8b}] run function kmc.ui:int/load_hotbar/nested_execute_8
+item replace entity 75b73c9e-10c7-4756-83e4-a5c67cdbf496 container.0 with air
+data remove storage kmc:io player.kmc.ui.Hotbar
 function kmc:api/player_storage/write

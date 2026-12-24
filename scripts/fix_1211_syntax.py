@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "build" / "barrelbot_data_pack" / "data"
+DATA = ROOT / "legacy-build" / "barrelbot_data_pack" / "data"
 
 TEXT_COLORS = {
     "gray": "#AAAAAA",

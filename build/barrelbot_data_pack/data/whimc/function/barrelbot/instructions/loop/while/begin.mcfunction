@@ -8,4 +8,4 @@ execute store result storage whimc:storage stack_entry.step int 1 run scoreboard
 execute store result storage whimc:storage stack_entry.start_step int 1 run scoreboard players get $prev_step whimc.dummy
 data modify storage whimc:storage marker_data.stack append from storage whimc:storage stack_entry
 function whimc:barrelbot/bot/grab_slot
-function whimc:barrelbot/instructions/general/execute_instruction with storage whimc:storage current_step
+execute if data storage whimc:storage current_step.instruction run function whimc:barrelbot/instructions/general/execute_instruction with storage whimc:storage current_step
