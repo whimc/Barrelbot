@@ -1,49 +1,31 @@
-# Releasing Barrelbot
+# Packaging and releasing Barrelbot
 
-Releases follow the existing GitHub pattern: `v13`, `v15`, etc., each with:
+The release number is in [VERSION](VERSION). v16 targets Minecraft Java 26.3. Data and resource packs ship together.
 
-- `barrelbot_data_pack_v{N}.zip`
-- `barrelbot_resource_pack_v{N}.zip`
+## Build locally
 
-The next release version is tracked in [`VERSION`](VERSION) (currently **15**).
+From the repository root with Python 3.9 or newer, run the following.
 
-## Automated release (recommended)
-
-1. Update [`VERSION`](VERSION) to the release number.
-2. Add release notes in `release-notes/v{N}.md` (optional but recommended).
-3. Commit the migrated `build/` output and release files.
-4. Create and push the tag:
-
-```bash
-git tag v15
-git push origin v15
+```sh
+python3 scripts/package_release.py
+python3 scripts/check_packs.py
+python3 scripts/check_resources.py
 ```
 
-The [Release workflow](.github/workflows/release.yml) will:
+The packager reads the two checked-in directories under `build/` and writes `dist/barrelbot_data_pack_v16.zip` and `dist/barrelbot_resource_pack_v16.zip`. Each archive has `pack.mcmeta` and `LICENSE` at the root. Packaging uses fixed ZIP timestamps and requires no Beet installation or private dependencies.
 
-1. Run `scripts/migrate_build_1211.py`
-2. Package `build/barrelbot_data_pack/` and `build/barrelbot_resource_pack/`
-3. Publish a GitHub release with both zip assets
+Run [GameTest and the server and client checks](docs/testing.md) on the candidate. Check the install instructions against a fresh world and a copy of an older world.
 
-## Manual packaging
+## Publish a version
 
-```bash
-python scripts/migrate_build_1211.py
-python scripts/package_release.py
+1. Update `VERSION` to a positive integer. Match the filenames in the README and add `release-notes/v<N>.md`. Review [licensing and ownership](LICENSING.md) and retain credits.
+2. Submit a pull request. The [CI workflow](.github/workflows/checks.yml) validates the packs, runs the gameplay suite and uploads **barrelbot-packs**. A manual [Release workflow](.github/workflows/release.yml) run produces the same artifact without publishing.
+3. After review, merge and verify the intended commit on `main`. To publish, create and push a matching tag from that commit.
+
+```sh
+tag="v$(cat VERSION)"
+git tag -a "$tag" -m "Barrelbot $tag"
+git push origin "refs/tags/$tag"
 ```
 
-Zips are written to `dist/`.
-
-To publish manually after packaging:
-
-```bash
-gh release create v15 dist/barrelbot_data_pack_v15.zip dist/barrelbot_resource_pack_v15.zip \
-  --title "Barrelbot v15" \
-  --notes-file release-notes/v15.md
-```
-
-## Manual workflow test
-
-Use **Actions → Release → Run workflow** to build zip assets without creating a tag. This is useful for verifying packaging before tagging.
-
-After a successful release, bump `VERSION` to the next number on `main` if you are preparing the following release.
+A tag push reuses CI. The publish job checks the tag against `VERSION`, downloads the tested artifact and attaches both ZIPs and the corresponding notes to a GitHub release. Check the release page for both downloads. Never move an existing tag to replace a released build.

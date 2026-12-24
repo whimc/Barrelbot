@@ -1,0 +1,101 @@
+# Playing and teaching with Barrelbot
+
+## Solve a puzzle
+
+1. Find the **Run** button, the bot's face and the target. The default goal is to stand on lime concrete. Check which way the bot faces before predicting its first move.
+2. Take instruction items from the yellow **Instructor** box. Open the barrel and fill its slots from the top left, moving across each row. Put repeated moves in separate slots.
+3. Press **Run**. Follow the cursor above the bot and compare each step with your prediction. Happy faces and green particles signal success.
+4. Press the same button, now labeled **Reset**, to return the bot to its start with your program intact. Change one step and try again.
+
+For a goal two blocks ahead and one block to the right, try **Move Forward → Move Forward → Turn Right → Move Forward**. A turn changes the bot’s direction in place.
+
+## Choose instructions
+
+| Instruction | What happens |
+| --- | --- |
+| Move Forward, Move Down | Move one block in that direction if the destination is clear. |
+| Turn Left, Turn Right | Turn a quarter circle. |
+| Climb | With a wall ahead, rise one block. Add Move Forward to get onto the ledge. |
+| Grab Block | Lift a cake or jack o’lantern from directly ahead. Leave room above the bot. |
+| Grab Any Block | Lift a wider range of blocks. Keep valuable builds outside the course. |
+| Drop Block | Put the top carried block into the empty space ahead. |
+| Place Block | Create black stained glass in the empty space ahead. |
+| Mine Ice | Scan up to three blocks ahead. Each hit changes blue ice to packed ice, packed ice to ice, or lifts ordinary ice onto the bot. |
+| Death Ray | Short-circuit a bot in the beam, normally within three blocks. |
+| If Block Ahead, If Block NOT Ahead | Put a sample block item in the next slot. Run the enclosed steps if the block matches, or fails to match for NOT. |
+| If Statement | Run the enclosed steps once when the supplied condition holds. |
+| Counter Loop | With the wand version, stack two or more copies in one slot for that many cycles. **One copy repeats forever.** The Dev Book version uses an explicit count. |
+| While Loop, Infinite Loop | Repeat while a condition holds, or continuously until stopped. |
+| End Code Block | Close one conditional or loop. Use one per opening instruction, innermost first. |
+| Linked function item | Run a named sequence and return to the next slot. |
+
+Try **If Block Ahead → Stone → Turn Left → End Code Block → Move Forward**. The bot turns only if it sees stone. To test two blocks ahead, insert a **Move Forward** item between the test and the stone. It moves the test point, leaving the bot in place.
+
+## Build a puzzle
+
+Teachers with command access can get both editing tools in chat.
+
+```mcfunction
+/loot give @s loot whimc:edit_wand
+/function whimc:barrelbot/dev/give_dev_book
+```
+
+Hold the **Puzzle Wand** and press the swap-hands key (default **F**) for **Get blocks** and **Get instruction items**. Right-click a feature from beyond normal container reach to edit it. Aim at an icon to read its label, then right-click to select. Sneak or choose **Exit Menu** to leave.
+
+1. Place a **Puzzle Button** on a solid floor or use **Dev Book → Puzzle → Create Puzzle** at your feet. Scan the button with the wand to link yourself. **Puzzle → Link to Puzzle** selects the nearest loaded puzzle. Purple particles mark the linked button while you hold the wand.
+2. Choose **Toggle Size Editor** on the button. Leave the menu, approach a yellow corner, right-click it, move it by looking or walking, then right-click again to release it. Include the floor, course, starting bots, functions and Instructor inside the outline. Keep adjacent puzzles separate. Toggle the editor off.
+3. Place a **Barrelbot** away from the button. Test one **Move Forward** to check its heading. At run time, the puzzle finds bots and functions inside its bounds. Use `/function whimc:barrelbot/dev/inspect_puzzle` to check the link, bounds, goal and bot counts.
+4. Place an **Instructor** inside the bounds and stock it. Scan it with the wand to save its contents, or use **Puzzle → Set Puzzle Items** for all Instructors in the linked puzzle. Bound items return to their Instructor when a player leaves the area. Keep that box loaded and leave space for returns.
+5. Test as a player. **Reset Puzzle** on the wand restores saved supplies and clears programs from unlocked bots and functions. Lock any preset programs first. **Puzzle → Reset All Puzzles** affects every loaded puzzle.
+
+**Assign Puzzle Name** temporarily replaces your hotbar with books. Open one, write the name on page one and click **Done**. Sneak to cancel. Copies of the same puzzle share a name.
+
+### Goals and obstacles
+
+On the button, choose **Set Success Condition**. All ordinary bots must reach their targets together. Dispenser bots are excluded.
+
+| Puzzle setting | Required block below each bot |
+| --- | --- |
+| Touch Green (default) | Lime concrete |
+| Touch Observer | Observer |
+| Defer to Barrelbots | Use **Set Success Condition** on each bot to choose lime concrete, light blue concrete (**Touch Blue**) or an observer. Unset bots default to lime. |
+
+Lime concrete stops a bot’s program. Black concrete short-circuits it. To add a moving obstacle, program a barrel, then choose **Toggle Dispenser Mode** with the wand. Use **Lock/Unlock Bot** to protect a preset program. A lever one block above the button speeds up execution when powered and pauses it when off.
+
+### Reusable functions
+
+Place a **Function** box and fill it with a sequence. Rename a piece of paper *Turn around* in an anvil. Hold it and right-click the display above the box, or stand within six blocks and run `/function whimc:barrelbot/dev/link_function_item`. Put the glowing item in a bot’s program wherever the sequence should run. Use a distinct name for each function. Right-click the display with honeycomb or choose **Lock/Unlock Function** on the wand to protect the link and contents. Repeat to unlock.
+
+### Custom conditions
+
+**Dev Book → Instructions** copies configurable commands to the clipboard. Paste one into chat, edit it and run it to receive the item. Conditions use Minecraft’s `execute` tests relative to the bot. In these examples `^ ^ ^1` means one block ahead and `~ ~-1 ~` means directly below.
+
+```mcfunction
+/function whimc:barrelbot/instructions/loop/counter/give {cycles:3}
+/function whimc:barrelbot/instructions/loop/while/give {condition:"if block ^ ^ ^1 air",description:"Air ahead"}
+/function whimc:barrelbot/instructions/if/give {condition:"if block ~ ~-1 ~ stone",description:"Standing on stone"}
+```
+
+<details>
+<summary>Legacy screenshots from 1.20 showing the clipboard workflow</summary>
+
+The 26.3 menus and command arguments have changed. Use the examples above. The [original 1.20 guide](https://github.com/whimc/Barrelbot/blob/df395fee804706ebbddf66c79c739f5a3515d098/readme.md#course-area) also shows course layouts and function blocks.
+
+<img src="../instruction-images/instructions-book.png" width="320" alt="Legacy Dev Book instruction page with Copy to Clipboard tooltip">
+<img src="../instruction-images/condition-arguments.png" width="360" alt="Legacy chat command with condition and description arguments">
+
+</details>
+
+## Make classroom copies
+
+**Back up the world first.** Pasting can replace blocks across the entire destination. Stop the source and target puzzles, link to the source and inspect its bounds.
+
+- **Clone → Paste Puzzle** puts the new button at your feet. Leave enough space for the whole course.
+- **Clone → Cascade Clone** opens chat controls for a grid starting at the source. Counts include the original, so 3 × 2 adds five copies. Negative counts reverse an axis. Use nonzero counts and nonnegative gaps. **Preview** reports the numbers. **Paste** starts the queue.
+- **Clone → Propagate Changes** updates other registered copies of the same puzzle type. This can overwrite work on those copies. Visit older copies to load them and run `/function whimc:barrelbot/dev/puzzle_registry_status` before propagating.
+
+Wait for the queue to finish and check chat for skipped locations. Test one copy before opening the course to learners.
+
+## Classroom privacy
+
+The world stores puzzle names, locations, player scores and puzzle associations. Naming a puzzle also saves hotbar contents for restoration. Completion messages can show player names to other participants. Use neutral puzzle names and remove learner identifiers from screenshots, logs and world files before sharing.
