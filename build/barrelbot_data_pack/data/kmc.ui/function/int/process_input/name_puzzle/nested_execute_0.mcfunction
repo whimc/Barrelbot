@@ -10,3 +10,4 @@ execute unless data storage kmc:io text_input run return 0
 execute store result storage whimc:macro puzzle_id int 1 run scoreboard players get $rename_target whimc.dummy
 function kmc.ui:int/process_input/name_puzzle/nested_macro_0 with storage whimc:macro
 tellraw @s ["", {"text": "[Notice] Your puzzle is now named ", "color": "gray"}, {"nbt": "text_input", "storage": "kmc:io", "color": "gold"}]
+scoreboard players add $labels whimc.label_revision 1

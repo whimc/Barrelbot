@@ -1,3 +1,4 @@
+execute unless entity @s[scores={whimc.barrelbot.puzzle_id=1..,whimc.barrelbot.puzzle_type_id=1..}] run return run scoreboard players set #success whimc.dummy -1
 scoreboard players set #success whimc.dummy 1
 data remove storage whimc:macro page
 data modify storage whimc:macro page.page set value "puzzle"

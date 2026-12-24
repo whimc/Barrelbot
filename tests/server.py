@@ -6,6 +6,7 @@ import contextlib
 import hashlib
 import json
 import queue
+import re
 import shutil
 import socket
 import subprocess
@@ -49,6 +50,7 @@ class Server:
 
     def _reader(self):
         for line in self.process.stdout:
+            line = re.sub(r"\x1b\[[0-9;]*m", "", line)  # ANSI colors in Paper console output
             self.log.append(line.rstrip())
             self.messages.put(line)
         self.messages.put(None)
@@ -74,7 +76,7 @@ class Server:
 
     def batch(self, *commands):
         self.send(*commands, "say BARRELBOT_READY")
-        return self.wait("BARRELBOT_READY")
+        return self.wait("[Server] BARRELBOT_READY")
 
     def load_chunks(self):
         self.batch("forceload add 0 0 31 31")
@@ -90,14 +92,36 @@ class Server:
         """Require positive server feedback for every assertion, including 'unless'."""
         if name in self.results:
             raise ValueError(f"Duplicate test name {name}")
-        commands = [f"execute {cond} run say BB_PASS_{i}!" for i, cond in enumerate(conditions)]
         until = time.monotonic() + timeout
+        attempt = 0
         while True:
-            output = self.batch(*commands)
-            failures = [cond for i, cond in enumerate(conditions) if f"BB_PASS_{i}!" not in output]
+            # Paper can deliver /say out of order, even after the batch marker.
+            # Only count a positive reply for this particular test and attempt.
+            prefix = f"BB_PASS_{len(self.results)}_{attempt}_"
+            pending = {f"[Server] {prefix}{i}!": cond for i, cond in enumerate(conditions)}
+            output = self.batch(*(f"execute {cond} run say {prefix}{i}!"
+                                  for i, cond in enumerate(conditions)))
+
+            def consume(line):
+                # A syntax error can echo the marker but never as a chat reply.
+                if "[Server] " in line:
+                    pending.pop(line[line.index("[Server] "):].rstrip(), None)
+
+            for line in output.splitlines():
+                consume(line)
+            deadline = time.monotonic() + 0.15
+            while pending and time.monotonic() < deadline:
+                try:
+                    line = self.messages.get(timeout=max(0, deadline - time.monotonic()))
+                except queue.Empty:
+                    break
+                if line is None:
+                    raise RuntimeError("Server stopped during " + name)
+                consume(line)
+            failures = list(pending.values())
             if not failures or time.monotonic() >= until:
                 break
-            time.sleep(0.05)
+            attempt += 1
         self.results[name] = not failures
         print(("FAIL" if failures else "PASS"), name, *failures, flush=True)
 

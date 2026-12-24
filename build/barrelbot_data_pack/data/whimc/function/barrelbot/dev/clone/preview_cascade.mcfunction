@@ -1,3 +1,3 @@
-function whimc:barrelbot/dev/clone/cascade_defaults
-tellraw @s ["",{"text":"Grid X × Z  ","color":"gold"},{"score":{"name":"@s","objective":"whimc.barrelbot.cascade.x"}}," × ",{"score":{"name":"@s","objective":"whimc.barrelbot.cascade.z"}},{"text":"   Spacing X × Z  ","color":"gold"},{"score":{"name":"@s","objective":"whimc.barrelbot.cascade.x_spacing"}}," × ",{"score":{"name":"@s","objective":"whimc.barrelbot.cascade.z_spacing"}}]
-tellraw @s {text:"Use nonzero counts and nonnegative spacing. Negative counts reverse the axis.",color:"gray"}
+execute unless function whimc:barrelbot/clone_paste/begin run return 0
+execute unless function whimc:barrelbot/clone_paste/plan_cascade run return run tellraw @s {text:"Choose 2 to 256 grid cells including the source, nonzero counts and gaps from 0 to 100000. Negative counts reverse an axis.",color:"red"}
+function whimc:barrelbot/clone/preview/start

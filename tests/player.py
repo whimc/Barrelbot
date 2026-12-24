@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import re
 import socket
 import struct
 import threading
@@ -37,6 +38,7 @@ class Player:
         self.socket = socket.create_connection(("127.0.0.1", port), timeout=20)
         self.reader = self.socket.makefile("rb")
         self.sequence = 0
+        self.entities = {}
         self.send(0, varint(777) + string("127.0.0.1") + struct.pack(">H", port) + varint(2))
         self.send(0, string("barreltester") + uuid.UUID(int=1).bytes)
         packet, _ = self.read()
@@ -68,7 +70,11 @@ class Player:
         try:
             while True:
                 packet, data = self.read()
-                if packet == 45:  # keep alive
+                if packet == 1:  # Entity UUID to protocol ID for interaction packets
+                    source = io.BytesIO(data)
+                    entity_id = read_int(source)
+                    self.entities[struct.unpack(">4i", source.read(16))] = entity_id
+                elif packet == 45:  # keep alive
                     self.send(28, data)
                 elif packet == 62:  # ping
                     self.send(45, data)
@@ -84,6 +90,13 @@ class Player:
         except (EOFError, OSError):
             return
 
+    def look(self, yaw, pitch):
+        self.send(32, struct.pack(">ffB", yaw, pitch, 1))
+
+    def use(self, yaw=0, pitch=0):
+        self.sequence += 1
+        self.send(67, varint(0) + varint(self.sequence) + struct.pack(">ff", yaw, pitch))
+
     def top_face(self, x, y, z):
         # ServerboundUseItemOnPacket with main hand, face UP and centre hit.
         pos = ((x & 0x3ffffff) << 38) | ((z & 0x3ffffff) << 12) | (y & 0xfff)
@@ -94,6 +107,22 @@ class Player:
     def close(self):
         self.socket.close()
         self.reader.close()
+
+
+def label_at(s, x, z, name, action, selected=False):
+    """Check the actual rendered components against this manager's own score."""
+    manager = ("@e[type=text_display,tag=whimc.barrelbot.puzzle_manager,"
+               f"x={x},y=200,z={z},dx=0,dy=0,dz=0,limit=1]")
+    reply = s.batch(f"scoreboard players get {manager} whimc.barrelbot.puzzle_id")
+    score = re.search(r"has (\d+) \[whimc.barrelbot.puzzle_id", reply)
+    if not score:
+        raise RuntimeError(f"No manager ID at {x}, 200, {z}: {reply[-280:]}")
+    number = score[1]
+    checks = [f'if data entity {manager} text.extra[{{text:"{text}"}}]'
+              for text in (name, " #" + number, action)]
+    if selected:
+        checks.append("if score barreltester whimc.barrelbot.puzzle_id matches " + number)
+    s.check(f"button label at {x},{z} shows {name} #{number} and {action}", *checks, timeout=2)
 
 
 def interactions(s):
@@ -138,10 +167,12 @@ def interactions(s):
         time.sleep(1.6)
         s.check("button starts real-time execution", "if entity @e[tag=whimc.barrelbot.puzzle_manager.active]",
                 "if block 7 200 9 barrel", 'if data block 7 200 9 components."minecraft:lock"')
+        label_at(s, 8, 10, "Puzzle", "Reset")
         player.top_face(8, 200, 10)
         time.sleep(0.3)
         s.check("button resets and unlocks", "unless entity @e[tag=whimc.barrelbot.puzzle_manager.active]",
                 "if block 7 200 10 barrel", 'unless data block 7 200 10 components."minecraft:lock"')
+        label_at(s, 8, 10, "Puzzle", "Run")
         s.batch("loot give barreltester loot whimc:edit_wand")
         s.check("wand loot", "if entity @a[predicate=whimc:barrelbot/holding_edit_wand]")
         player.send(41, varint(7) + struct.pack(">Q", 0) + varint(0) + varint(0))  # F
@@ -155,6 +186,7 @@ def interactions(s):
         s.check("name puzzle and restore hotbar", 'if data storage whimc:storage puzzle_names[{Name:"Test course"}]',
                 "if entity @a[predicate=whimc:barrelbot/holding_edit_wand]",
                 "unless entity @a[tag=kmc.ui.prompted]")
+        label_at(s, 8, 10, "Test course", "Run", selected=True)
         s.batch(run + f"function {BB}editor/edit_wand/edit_mode/pages/close",
                 "clear barreltester", run + f"function {BB}instructions/move_forward/give",
                 "item replace block 10 200 10 container.0 from entity barreltester weapon.mainhand",
@@ -196,6 +228,19 @@ def interactions(s):
         s.check("cascade clone", "if block 8 200 16 stone_button",
                 "positioned 7.5 200.5 16.5 if entity @e[tag=whimc.barrelbot,distance=..0.1]",
                 "unless score $clone_paste_active whimc.dummy matches 1", timeout=6)
+        s.batch(run + f"function {BB}dev/link_puzzle")
+        label_at(s, 20, 10, "Test course", "Run", selected=True)
+        label_at(s, 8, 16, "Test course", "Run")
+
+        from menus import menus
+        from bounds import bounds
+        from cloning import cloning
+        menus(s, player)
+        # The wand has now selected the original and renamed it through the book UI.
+        label_at(s, 8, 10, "Pilot's course", "Run", selected=True)
+        label_at(s, 20, 10, "Pilot's course", "Run")
+        bounds(s, player)
+        cloning(s)
     finally:
         player.socket.shutdown(socket.SHUT_RDWR)
         player.close()

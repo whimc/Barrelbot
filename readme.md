@@ -36,17 +36,19 @@ Open the barrel, put **Move Forward** in the first slot and press the stone butt
 | --- | --- |
 | Navigate, turn, climb, lift and drop blocks, mine ice and place glass. | Lay out courses, resize puzzle bounds, name puzzles and stock Instructor boxes. |
 | Use block tests, conditions, counted loops, while loops and named functions. | Lock preset programs, add dispenser bots and choose common or per-bot goals. |
-| Trace execution, avoid a death ray and debug one move at a time. | Save supplies, return puzzle items at boundaries, clone a course or propagate changes to copies. |
+| Trace execution, avoid a death ray and debug one move at a time. | Save supplies, return puzzle items at boundaries, preview and undo new copies, or update linked courses. |
 
-Get the **Puzzle Wand** with `/loot give @s loot whimc:edit_wand`. Hold it and press **F** for blocks and instructions, or right-click a puzzle feature to edit it. The **Dev Book** is available with `/function whimc:barrelbot/dev/give_dev_book`. The [teacher guide](docs/guide.md) covers the menus, program examples, success conditions and classroom resets.
+Get the **Puzzle Wand** with `/loot give @s loot whimc:edit_wand`. Hold it and press **F** for blocks, instructions, clone tools and the Dev Book. Right-click a puzzle button from a distance to select it and change the yellow outline. Match the name and number above the button to the selection shown above your hotbar. The **Dev Book** is available with `/function whimc:barrelbot/dev/give_dev_book`. The [teacher guide](docs/guide.md) covers the menus, program examples, success conditions and classroom resets.
+
+[See the instruction palette](docs/images/palette.png) · [See the yellow editor](docs/images/yellow-editor.png) · [See a clone preview](docs/images/clone-preview.png)
 
 ## Upgrade an existing world
 
-1. Stop running puzzles, close editor menus, return supplies and make a complete backup. Test on a **copy** of the world. Keep the original for rollback.
+1. Stop running puzzles, close editor menus, return supplies and make a complete backup. Test on a **copy** of the world. Keep the original for rollback. On a multiworld server, preserve the main world’s saved data, including `data/scoreboard.dat` and `data/command_storage_whimc.dat` in 1.20.4. A course folder alone can lack the puzzle IDs and names.
 2. Replace the previous Barrelbot data and resource packs. Remove duplicate folders and ZIPs. Start the copy in 26.3, enable the matching assets, then obtain fresh copies of the wand and Dev Book. Existing books can retain old embedded commands.
 3. Visit each course, link to the button and run `/function whimc:barrelbot/dev/inspect_puzzle`. Check the bounds, bot count and goal. Try a known solution and use the button to reset it.
 4. Check the Instructor contents before trying a full classroom reset. The pack converts saved 1.20 Instructor items on first full reset or clone. If a previous migration lost the backup, restock the box from a known good copy and use **Puzzle → Set Puzzle Items**. A full reset clears unlocked programs.
-5. Test a single clone in an empty area before propagating changes. Keep your original world until the checks pass.
+5. Test [preview, paste and undo](docs/guide.md#make-classroom-copies) in an empty area before propagating changes. Propagation overwrites linked copies and cannot be undone. Keep your original world until the checks pass.
 
 **Missing faces or icons?** Confirm the 26.3 resource pack is enabled above other packs that replace the same items. Reload resources with **F3 + T**. If the barrel has no display entity at all, stand directly on top of it and run `/execute positioned ~ ~-1 ~ run function whimc:barrelbot/dev/repair_barrelbot_here` on the test copy.
 

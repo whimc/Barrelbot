@@ -11,3 +11,9 @@ scoreboard players operation $dest_max_x whimc.dummy = $dest_min_x whimc.dummy
 scoreboard players operation $dest_max_x whimc.dummy += $queue_width whimc.dummy
 scoreboard players operation $dest_max_z whimc.dummy = $dest_min_z whimc.dummy
 scoreboard players operation $dest_max_z whimc.dummy += $queue_depth whimc.dummy
+scoreboard players operation $dest_min_y whimc.dummy = $queue_min_y whimc.dummy
+scoreboard players operation $dest_min_y whimc.dummy -= $source_y whimc.dummy
+scoreboard players operation $dest_min_y whimc.dummy += $paste_y whimc.dummy
+scoreboard players operation $dest_max_y whimc.dummy = $dest_min_y whimc.dummy
+scoreboard players operation $dest_max_y whimc.dummy += $queue_height whimc.dummy
+function whimc:barrelbot/clone_paste/measure

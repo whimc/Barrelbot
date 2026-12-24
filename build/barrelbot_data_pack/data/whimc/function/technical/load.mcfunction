@@ -49,3 +49,8 @@ scoreboard players set #EDITOR_DISPLAY_DISTANCE whimc.const 1250
 scoreboard players set #-1 whimc.const -1
 scoreboard players set #2 whimc.const 2
 scoreboard players set #1000 whimc.const 1000
+
+# Refresh loaded and returning course labels once after a reload or rename.
+scoreboard objectives add whimc.label_revision dummy
+scoreboard objectives add whimc.label_type dummy
+scoreboard players add $labels whimc.label_revision 1

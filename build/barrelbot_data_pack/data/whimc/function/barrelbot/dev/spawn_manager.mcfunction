@@ -3,4 +3,4 @@ execute unless block ~ ~ ~ #minecraft:buttons run setblock ~ ~ ~ minecraft:stone
 execute align xyz positioned ~0.5 ~0.5 ~0.5 summon text_display run function whimc:barrelbot/manager/setup
 scoreboard players operation @s[type=player] whimc.barrelbot.puzzle_id = $global whimc.barrelbot.puzzle_id
 scoreboard players operation $new_id whimc.barrelbot.puzzle_id = $global whimc.barrelbot.puzzle_id
-tellraw @s {"text": "Successfully linked to puzzle", "color": "green"}
+function whimc:barrelbot/dev/announce_selection

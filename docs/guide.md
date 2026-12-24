@@ -24,7 +24,7 @@ For a goal two blocks ahead and one block to the right, try **Move Forward → M
 | Death Ray | Short-circuit a bot in the beam, normally within three blocks. |
 | If Block Ahead, If Block NOT Ahead | Put a sample block item in the next slot. Run the enclosed steps if the block matches, or fails to match for NOT. |
 | If Statement | Run the enclosed steps once when the supplied condition holds. |
-| Counter Loop | With the wand version, stack two or more copies in one slot for that many cycles. **One copy repeats forever.** The Dev Book version uses an explicit count. |
+| Counter Loop | Stack two or more **Counter Loop** items in one slot for that many cycles. **A single stacked-counter item repeats forever.** Use **Counter Loop (3 cycles)** for a fixed count or customize it in the Dev Book. |
 | While Loop, Infinite Loop | Repeat while a condition holds, or continuously until stopped. |
 | End Code Block | Close one conditional or loop. Use one per opening instruction, innermost first. |
 | Linked function item | Run a named sequence and return to the next slot. |
@@ -40,15 +40,29 @@ Teachers with command access can get both editing tools in chat.
 /function whimc:barrelbot/dev/give_dev_book
 ```
 
-Hold the **Puzzle Wand** and press the swap-hands key (default **F**) for **Get blocks** and **Get instruction items**. Right-click a feature from beyond normal container reach to edit it. Aim at an icon to read its label, then right-click to select. Sneak or choose **Exit Menu** to leave.
+Hold the **Puzzle Wand** and press the swap-hands key (default **F**). Aim at an icon to see its label and right-click to choose it. Sneak or choose **Exit Menu** to leave.
 
-1. Place a **Puzzle Button** on a solid floor or use **Dev Book → Puzzle → Create Puzzle** at your feet. Scan the button with the wand to link yourself. **Puzzle → Link to Puzzle** selects the nearest loaded puzzle. Purple particles mark the linked button while you hold the wand.
-2. Choose **Toggle Size Editor** on the button. Leave the menu, approach a yellow corner, right-click it, move it by looking or walking, then right-click again to release it. Include the floor, course, starting bots, functions and Instructor inside the outline. Keep adjacent puzzles separate. Toggle the editor off.
+| Where to look | What you can do |
+| --- | --- |
+| F → Get blocks | Get a Puzzle Button, Barrelbot, dispenser bot, Function and Instructor. |
+| F → Get instruction items | Pick from 19 items. The bottom row includes If and While examples that test for air ahead, a three-cycle counter and an infinite loop. |
+| F → Get the Dev Book | Browse **Instructions** and **More Instructions** for all actions and editable commands. **Maintenance** offers repair and deletion commands to review before running. |
+| F → Inspect linked puzzle | Check the name, unique ID, shared type, bounds, goal and bot count. |
+| F → Clone tools | Preview, paste, set grid spacing or undo a new paste. See [classroom copies](#make-classroom-copies). |
+
+![The 26.3 instruction palette with Mine Ice selected and navigation in the lower corners](images/palette.png)
+
+### Select and size the course
+
+1. Place a **Puzzle Button** on a solid floor or use **Dev Book → Puzzle → Create Puzzle** at your feet. Right-click the button with the wand from beyond normal block reach. **Dev Book → Puzzle → Link to Puzzle** selects the nearest button. Look for purple particles and match the name and number above the button to **Selected** above your hotbar. Copies share a name, but each has its own number.
+2. Choose **Toggle Size Editor** on the button. The menu closes. Right-click one of the solid yellow corner handles, move it by looking or walking and right-click again to release. Include the floor, starting bots, functions and Instructor. Keep adjacent puzzles separate. Scan the button again and toggle off the editor. Reopen it to confirm the corners were saved.
 3. Place a **Barrelbot** away from the button. Test one **Move Forward** to check its heading. At run time, the puzzle finds bots and functions inside its bounds. Use `/function whimc:barrelbot/dev/inspect_puzzle` to check the link, bounds, goal and bot counts.
 4. Place an **Instructor** inside the bounds and stock it. Scan it with the wand to save its contents, or use **Puzzle → Set Puzzle Items** for all Instructors in the linked puzzle. Bound items return to their Instructor when a player leaves the area. Keep that box loaded and leave space for returns.
 5. Test as a player. **Reset Puzzle** on the wand restores saved supplies and clears programs from unlocked bots and functions. Lock any preset programs first. **Puzzle → Reset All Puzzles** affects every loaded puzzle.
 
-**Assign Puzzle Name** temporarily replaces your hotbar with books. Open one, write the name on page one and click **Done**. Sneak to cancel. Copies of the same puzzle share a name.
+**Assign Puzzle Name** temporarily replaces your hotbar with books. Open one, write the name on page one and click **Done**. Sneak to cancel. Renaming a copy also renames the other puzzles of that type.
+
+![The wand, two handles, highlighted floor and yellow outline around First Steps number 1](images/yellow-editor.png)
 
 ### Goals and obstacles
 
@@ -64,7 +78,7 @@ Lime concrete stops a bot’s program. Black concrete short-circuits it. To add 
 
 ### Reusable functions
 
-Place a **Function** box and fill it with a sequence. Rename a piece of paper *Turn around* in an anvil. Hold it and right-click the display above the box, or stand within six blocks and run `/function whimc:barrelbot/dev/link_function_item`. Put the glowing item in a bot’s program wherever the sequence should run. Use a distinct name for each function. Right-click the display with honeycomb or choose **Lock/Unlock Function** on the wand to protect the link and contents. Repeat to unlock.
+Place a **Function** box and fill it with a sequence. Rename a piece of paper *Turn around* in an anvil. Hold it and right-click the display above the box, or stand within six blocks and run `/function whimc:barrelbot/dev/link_function_item`. **Dev Book → Features → Link Function Item** copies that command. Switch to the named paper before you paste and run it. Put the glowing item in a bot’s program wherever the sequence should run. Use a distinct name for each function. Right-click the display with honeycomb or choose **Lock/Unlock Function** on the wand to protect the link and contents. Repeat to unlock.
 
 ### Custom conditions
 
@@ -88,13 +102,19 @@ The 26.3 menus and command arguments have changed. Use the examples above. The [
 
 ## Make classroom copies
 
-**Back up the world first.** Pasting can replace blocks across the entire destination. Stop the source and target puzzles, link to the source and inspect its bounds.
+**Back up the world first.** Stop the puzzles, select the source and inspect its bounds. A paste can overwrite the whole destination, including containers. Keep the source and destination in the same dimension.
 
-- **Clone → Paste Puzzle** puts the new button at your feet. Leave enough space for the whole course.
-- **Clone → Cascade Clone** opens chat controls for a grid starting at the source. Counts include the original, so 3 × 2 adds five copies. Negative counts reverse an axis. Use nonzero counts and nonnegative gaps. **Preview** reports the numbers. **Paste** starts the queue.
-- **Clone → Propagate Changes** updates other registered copies of the same puzzle type. This can overwrite work on those copies. Visit older copies to load them and run `/function whimc:barrelbot/dev/puzzle_registry_status` before propagating.
+1. **Preview one copy.** Stand where its button should go. Choose **Dev Book → Clone → Preview Puzzle** or use the wand’s **Clone tools**. Step back to see the gold outline. It lasts eight seconds and leaves the blocks untouched. Check the coordinates in chat for distant areas that aren’t loaded. Return to the intended button location before choosing **Paste Puzzle**.
+2. **Preview a grid.** Open **Clone → Cascade Clone**. Use the suggested chat commands to set counts and gaps along X and Z. Counts include the original, so 3 × 2 adds five copies. Negative counts reverse an axis. Choose 2 to 256 cells in all and nonnegative gaps. Choose **Preview** and then **Paste** when satisfied.
+3. **Check the result.** Wait for the final count and read any skipped locations. Try the new button and compare its name and number with the source.
 
-Wait for the queue to finish and check chat for skipped locations. Test one copy before opening the course to learners.
+![A proposed copy outlined in gold to the left of its original with coordinates in chat](images/clone-preview.png)
+
+**Space for undo.** A new paste supports up to 48 blocks along each axis and 32,768 blocks total per puzzle. Leave an equally large empty space directly above each destination and clear room for a temporary structure block and its redstone trigger. The pack uses that space to verify an in-memory snapshot, then clears it. Existing puzzle features in the destination prevent a new paste.
+
+**Undo Last Clone** restores terrain and container contents for your latest successful single or grid paste. Use it before another successful paste, a data pack reload or a server restart. It skips running or changed copies, expired snapshots and obstructed locations. You can retry skipped locations. Check chat for any copy that could not be recorded.
+
+**Propagate Changes** replaces linked copies with the selected source. **Undo does not reverse propagation.** Visit older copies to register them, check **Dev Book → Clone → Puzzle Registry** and verify the selected source number. Use **Clone → Propagate Changes** or the equivalent on the scanned button. New copies record their direct source. In a legacy world, a newer instance with the same type and no saved parent can be treated as a copy of an older original. The first successful update records that link. Test on a backup before using this on a class set.
 
 ## Classroom privacy
 
