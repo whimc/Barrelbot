@@ -7,6 +7,7 @@ scoreboard objectives add whimc.barrelbot.step_timer dummy
 scoreboard objectives add whimc.barrelbot.puzzle_id dummy
 scoreboard objectives add whimc.barrelbot.bot_id dummy
 scoreboard objectives add whimc.barrelbot.node_id dummy
+scoreboard objectives add whimc.barrelbot.node_offset dummy
 scoreboard objectives add whimc.button_delay dummy
 scoreboard objectives add whimc.barrelbot.display_layer dummy
 scoreboard objectives add whimc.barrelbot.push_count dummy

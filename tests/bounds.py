@@ -18,11 +18,11 @@ def bounds(s, player):
         player.send(30, struct.pack(">dddB", 8.5, 200, z, 1))  # MovePlayer.Pos
         player.send(13)  # ClientTickEnd, required between position updates
 
-    def grab(corner, yaw, pitch):
+    def grab(corner, yaw, pitch, *, label=""):
         player.look(yaw, pitch)
         node = entity_id(s, player, f"@e[type=interaction,tag=whimc.{corner}_node,limit=1,sort=nearest]")
         interact(player, node)
-        s.check("grab " + corner + " handle", "if entity @a[tag=whimc.dragging_node]", timeout=2)
+        s.check(f"grab {label}{corner} handle", "if entity @a[tag=whimc.dragging_node]", timeout=2)
         return node
 
     s.batch("tp barreltester 8.5 200 10.5 135 26", "loot give barreltester loot whimc:edit_wand",
@@ -71,3 +71,31 @@ def bounds(s, player):
             "if entity @e[tag=whimc.max_node,nbt={Pos:[9.5d,203.75d,11.5d]}]")
     s.batch(toggle, "clear barreltester")
     s.check("size editor leaves no handles or outlines", *closed)
+
+    # The copy includes Y=199 in its bounds, but the floor covers its lower corner at Y=200.
+    s.batch("fill 17 200 8 18 200 9 stone", "fill 22 203 11 23 203 12 barrier",
+            "tp barreltester 20.5 200 10.5 135 7",
+            "loot give barreltester loot whimc:edit_wand", run + f"function {BB}dev/link_puzzle", toggle)
+    s.check("buried corner lifts both hitbox and display above the floor",
+            marker + "{min_x:18,min_y:199,min_z:8,max_x:22,max_y:202,max_z:12}",
+            "if entity @e[type=interaction,tag=whimc.min_node,nbt={Pos:[18.5d,200.75d,8.5d],height:1.0f}]",
+            "if entity @e[type=item_display,tag=whimc.node_display,nbt={Pos:[18.5d,201.25d,8.5d],"
+            'Glowing:1b,item:{id:"minecraft:yellow_concrete"}}]')
+    s.check("floor tint follows the surface and upper handle stays below the ceiling",
+            floor + "Pos:[18.0d,201.0d,8.0d]}]",
+            "if entity @e[tag=whimc.max_node,nbt={Pos:[22.5d,201.75d,12.5d]}]",
+            "if entity @e[tag=whimc.node_display,nbt={Pos:[22.5d,202.25d,12.5d]}]")
+    low = grab("min", 135, 7, label="raised ")
+    player.look(110, 7)
+    s.check("horizontal drag of raised corner preserves the lower Y",
+            "if entity @e[tag=whimc.min_node,nbt={Pos:[17.5d,200.75d,9.5d]}]",
+            "if entity @e[tag=whimc.node_display,nbt={Pos:[17.5d,201.25d,9.5d]}]",
+            marker + "{min_x:17,min_y:199,min_z:9,max_x:22,max_y:202,max_z:12}", timeout=2)
+    interact(player, low)
+    s.check("release raised corner", "unless entity @a[tag=whimc.dragging_node]", timeout=2)
+    grab("max", -45, -13, label="lowered ")
+    player.look(-75, -13)
+    moved = "{min_x:17,min_y:199,min_z:9,max_x:23,max_y:202,max_z:11}"
+    s.check("dragging the opposite corner preserves the buried lower Y", marker + moved, timeout=2)
+    s.batch(toggle, run + f"function {BB}dev/inspect_puzzle", "clear barreltester")
+    s.check("saved bounds exclude both handle offsets", *closed, "if data storage whimc:storage InspectBounds" + moved)

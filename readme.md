@@ -75,7 +75,7 @@ Return to the intended button location and choose **Paste Puzzle**. **Cascade Cl
 
 1. Stop running puzzles, close editor menus, return supplies and make a complete backup. Test on a **copy** of the world. Keep the original for rollback. On a multiworld server, preserve the main world’s saved data, including `data/scoreboard.dat` and `data/command_storage_whimc.dat` in 1.20.4. A course folder alone can lack the puzzle IDs and names.
 2. Replace the previous Barrelbot data and resource packs. Remove duplicate folders and ZIPs. Start the copy in 26.3, enable the matching assets, then obtain fresh copies of the wand and Dev Book. Existing books can retain old embedded commands.
-3. Visit each course, link to the button and run `/function whimc:barrelbot/dev/inspect_puzzle`. Check the bounds, bot count and goal. Try a known solution and use the button to reset it.
+3. Visit each course, link to the button and run `/function whimc:barrelbot/dev/inspect_puzzle`. Check the bounds, bot count and goal. Confirm that both the puzzle ID and type ID are positive before updating linked copies. Try a known solution and use the button to reset it.
 4. Check the Instructor contents before trying a full classroom reset. The pack converts saved 1.20 Instructor items on first full reset or clone. If a previous migration lost the backup, restock the box from a known good copy and use **Puzzle → Set Puzzle Items**. A full reset clears unlocked programs.
 5. Test [preview, paste and undo](docs/guide.md#make-classroom-copies) in an empty area before propagating changes. Propagation overwrites linked copies and cannot be undone. Keep your original world until the checks pass.
 
