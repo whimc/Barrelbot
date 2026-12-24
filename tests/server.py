@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
+import json
 import queue
 import shutil
 import socket
@@ -10,6 +12,7 @@ import subprocess
 import tempfile
 import threading
 import time
+import uuid
 from pathlib import Path
 
 from gameplay import puzzles
@@ -18,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Server:
-    def __init__(self, directory, jar, classic):
+    def __init__(self, directory, jar, classic, java="java"):
         self.classic = classic
         self.messages = queue.Queue()
         self.log = []
@@ -32,8 +35,13 @@ class Server:
             "pause-when-empty-seconds=-1\nview-distance=3\nsimulation-distance=3\n"
             "spawn-protection=0\nlevel-seed=341\ndifficulty=peaceful\n"
         )
+        # Minecraft uses a name-based UUID for an offline player. Seed the
+        # allowlist locally so tests never look up this fixture as an account.
+        digest = hashlib.md5(b"OfflinePlayer:barreltester", usedforsecurity=False).digest()
+        profile = {"name": "barreltester", "uuid": str(uuid.UUID(bytes=digest, version=3))}
+        (directory / "whitelist.json").write_text(json.dumps([profile]))
         self.process = subprocess.Popen(
-            ["java", "-Xmx1500M", "-jar", str(jar.resolve()), "nogui"],
+            [java, "-Xmx1500M", "-jar", str(jar.resolve()), "nogui"],
             cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, text=True, errors="replace",
         )
@@ -68,13 +76,28 @@ class Server:
         self.send(*commands, "say BARRELBOT_READY")
         return self.wait("BARRELBOT_READY")
 
-    def check(self, name, *conditions):
+    def load_chunks(self):
+        self.batch("forceload add 0 0 31 31")
+        deadline = time.monotonic() + 30
+        checks = " ".join(f"if loaded {x} 200 {z}" for x in (1, 29) for z in (1, 29))
+        while time.monotonic() < deadline:
+            if "CHUNKS_OK" in self.batch(f"execute {checks} run say CHUNKS_OK"):
+                return
+            time.sleep(0.1)
+        raise RuntimeError("Test chunks did not load within 30 seconds")
+
+    def check(self, name, *conditions, timeout=0):
         """Require positive server feedback for every assertion, including 'unless'."""
         if name in self.results:
             raise ValueError(f"Duplicate test name {name}")
         commands = [f"execute {cond} run say BB_PASS_{i}!" for i, cond in enumerate(conditions)]
-        output = self.batch(*commands)
-        failures = [cond for i, cond in enumerate(conditions) if f"BB_PASS_{i}!" not in output]
+        until = time.monotonic() + timeout
+        while True:
+            output = self.batch(*commands)
+            failures = [cond for i, cond in enumerate(conditions) if f"BB_PASS_{i}!" not in output]
+            if not failures or time.monotonic() >= until:
+                break
+            time.sleep(0.05)
         self.results[name] = not failures
         print(("FAIL" if failures else "PASS"), name, *failures, flush=True)
 
@@ -112,12 +135,7 @@ def main():
             expected = "1.20.4" if args.classic else "26.3"
             if not any(f"Starting minecraft server version {expected}" in line for line in server.log):
                 raise RuntimeError(f"Expected vanilla server {expected}")
-            server.batch("forceload add 0 0 31 31", "whitelist add barreltester")
-            for _ in range(100):
-                if "CHUNKS_OK" in server.batch("execute if loaded 1 200 1 if loaded 29 200 29 run say CHUNKS_OK"):
-                    break
-            else:
-                raise RuntimeError("Test chunks did not load")
+            server.load_chunks()
             puzzles(server)
             if not args.classic:
                 from player import interactions

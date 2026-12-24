@@ -64,6 +64,7 @@ class Player:
         return read_int(body), body.read()
 
     def play(self):
+        pose = (0,) * 5
         try:
             while True:
                 packet, data = self.read()
@@ -75,7 +76,10 @@ class Player:
                     self.send(11, struct.pack(">f", 3))
                 elif packet == 73:  # acknowledge teleport, position and rotation
                     n = read_int(io.BytesIO(data))
-                    self.send(0, data[:len(varint(n)) + 24] + data[-12:-4])
+                    x, y, z, yaw, pitch, relative = struct.unpack(">ddd24xffI", data[len(varint(n)):])
+                    pose = tuple(value + (pose[i] if relative & (1 << i) else 0)
+                                 for i, value in enumerate((x, y, z, yaw, pitch)))
+                    self.send(0, varint(n) + struct.pack(">dddff", *pose))
                     self.send(44)  # player loaded
         except (EOFError, OSError):
             return
@@ -169,22 +173,29 @@ def interactions(s):
         s.check("boundary returns only puzzle items", "if items block 10 200 10 container.0 " + bound,
                 "if items entity barreltester hotbar.1 emerald",
                 "unless items entity barreltester hotbar.0 *")
+        s.batch("clear barreltester", "tp barreltester 8.5 200 8.5",
+                "item replace entity barreltester weapon.offhand from block 10 200 10 container.0",
+                "item replace block 10 200 10 container.0 with air")
+        s.check("recognize offhand supply", "if entity @a[tag=whimc.in_puzzle]",
+                "if items entity barreltester weapon.offhand " + bound, timeout=2)
+        s.batch("tp barreltester 20.5 200 10.5")
+        s.check("offhand supply returns once", "if items block 10 200 10 container.0 " + bound,
+                "if data block 10 200 10 Items[{Slot:0b,count:1}]", "unless data block 10 200 10 Items[1]",
+                "unless items entity barreltester weapon.offhand *", timeout=2)
         s.batch("gamemode creative barreltester", run + f"function {BB}dev/clone/paste_puzzle")
-        time.sleep(1.5)
         s.check("clone blocks and entities", "if block 20 200 10 stone_button", "if block 19 200 10 barrel",
                 "positioned 21.5 200.5 10.5 if entity @e[tag=whimc.barrelbot.function,distance=..0.1]",
                 "positioned 18.5 200.5 10.5 if entity @e[tag=whimc.dispenser_bot,distance=..0.1]",
-                "if items block 22 200 10 container.0 " + bound)
+                "if items block 22 200 10 container.0 " + bound,
+                "unless score $clone_paste_active whimc.dummy matches 1", timeout=6)
         s.batch("setblock 8 199 11 gold_block", run + f"function {BB}dev/propagate_changes")
-        time.sleep(1.5)
         s.check("propagate to copy", "if block 20 199 11 gold_block",
-                "unless score $clone_paste_active whimc.dummy matches 1")
+                "unless score $clone_paste_active whimc.dummy matches 1", timeout=6)
         s.batch("scoreboard players set barreltester whimc.barrelbot.cascade.z 2",
                 run + f"function {BB}dev/clone/paste_cascade")
-        time.sleep(1.5)
         s.check("cascade clone", "if block 8 200 16 stone_button",
                 "positioned 7.5 200.5 16.5 if entity @e[tag=whimc.barrelbot,distance=..0.1]",
-                "unless score $clone_paste_active whimc.dummy matches 1")
+                "unless score $clone_paste_active whimc.dummy matches 1", timeout=6)
     finally:
         player.socket.shutdown(socket.SHUT_RDWR)
         player.close()

@@ -1,6 +1,4 @@
-scoreboard players operation $temp whimc.barrelbot.puzzle_id = @s whimc.barrelbot.puzzle_id
-execute unless entity @e[type=text_display, tag=whimc.barrelbot.puzzle_manager, predicate=whimc:barrelbot/match_id] run tellraw @s [{"text":"[Barrelbot] ","color":"gold","bold":true},{"text":"Not linked to a puzzle. Use Link to Puzzle from the dev book first.","color":"red"}]
-execute unless entity @e[type=text_display, tag=whimc.barrelbot.puzzle_manager, predicate=whimc:barrelbot/match_id] run return 0
+execute unless function whimc:barrelbot/dev/require_linked_puzzle run return 0
 execute store result score $type_id whimc.dummy run scoreboard players get @e[type=text_display, tag=whimc.barrelbot.puzzle_manager, limit=1, predicate=whimc:barrelbot/match_id] whimc.barrelbot.puzzle_type_id
 execute store result storage whimc:macro puzzle_type int 1 run scoreboard players get $type_id whimc.dummy
 execute as @e[type=text_display, tag=whimc.barrelbot.puzzle_manager, limit=1, predicate=whimc:barrelbot/match_id] on passengers as @s[type=marker] run data modify storage whimc:storage InspectBounds set from entity @s data.bounding_box
