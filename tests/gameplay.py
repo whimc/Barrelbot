@@ -89,6 +89,26 @@ def puzzles(s):
 
 def modern_regressions(s, setup):
     fwd, left, right, end = "move_forward", "turn_left", "turn_right", "end_code_block"
+    # A partial scoreboard can leave adjacent bots sharing zero as a display owner.
+    bot_id = "whimc.barrelbot.bot_id"
+    first = "@e[tag=whimc.barrelbot,x=8,y=200,z=9,dx=0,dy=0,dz=0,limit=1]"
+    second = first.replace("x=8", "x=9")
+    third = first.replace("x=8", "x=11")
+    setup(fwd, extra=[
+        f"execute positioned 9 200 9 run function {BB}dev/spawn_bot",
+        f"execute positioned 11 200 9 run function {BB}dev/spawn_bot",
+        f"scoreboard players reset {first} {bot_id}",
+        f"scoreboard players set {second} {bot_id} 0",
+        f"scoreboard players operation $saved {bot_id} = {third} {bot_id}",
+    ])
+    s.check("recover distinct cursor owners without replacing a valid bot ID",
+            f"if score {first} {bot_id} matches 1..", f"if score {second} {bot_id} matches 1..",
+            f"unless score {first} {bot_id} = {second} {bot_id}",
+            f"if score {third} {bot_id} = $saved {bot_id}")
+    s.batch(f"execute as {first} at @s run function {BB}bot/reset",
+            "execute store result score $cursors whimc.dummy if entity @e[tag=whimc.execution_display_cursor]")
+    s.check("resetting one recovered bot leaves the other two cursors", "if score $cursors whimc.dummy matches 2")
+
     setup(None, fwd, steps=2)
     s.check("skip empty slot without repeating the next item", "if block 8 200 8 barrel")
     setup("counter_loop", fwd, end, steps=3)

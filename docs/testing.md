@@ -7,19 +7,19 @@ The repeatable suite uses synthetic puzzles and a local protocol player. The com
 | Check | Observed result |
 | --- | --- |
 | 1.20.4 on Java 21 and 26.3 on Java 25 | All 22 shared cases passed on both. The original logged `Display entityNot a string` during setup. The 26.3 pack ran without that error. |
-| GitHub Actions GameTest | 33 cases on the packaged data pack, including the 22 shared cases. |
-| Dedicated servers | All 143 checks passed on vanilla 26.3 and on a clean Paper 26.3-273 server with no plugins. Each run included the 33 shared GameTest cases and logged zero server errors. |
+| GitHub Actions GameTest | 35 cases on the packaged data pack, including the 22 shared cases. |
+| Dedicated servers | All 148 checks passed on vanilla 26.3 and on a clean Paper 26.3-273 server with no plugins. Each run included the 35 shared GameTest cases and logged zero server errors. |
 | Rendered 26.3 client | Checked [instruction icons and hover text](images/palette.png), the [wand, bot face, selected name, number and handles](images/yellow-editor.png) and the [gold preview](images/clone-preview.png) in a disposable course. |
 | Direct world upgrade | Six pre-upgrade checks, then nine post-upgrade checks, including a named function and restoring an empty Instructor from old saved items. |
 | Resource pack ZIP | The 26.3 client loaded and baked 72 custom models including all 70 original mappings. It selected those models and eight vanilla fallbacks in default, GUI and fixed contexts and decoded three animated faces. |
 
-The shared tests exercise forward and vertical movement, turning, blocked moves, climbing, displays, goals, loops, branches, grabbing, dropping, glass placement, ice mining, dispenser bots, the death ray and reset. The additional GameTest cases cover empty slots, nested branches, single-item counters, moved and re-grabbed blocks, mixed goals, locked functions and saved supplies. [Read the assertions](../tests/gameplay.py).
+The shared tests exercise forward and vertical movement, turning, blocked moves, climbing, displays, goals, loops, branches, grabbing, dropping, glass placement, ice mining, dispenser bots, the death ray and reset. The additional GameTest cases cover empty slots, nested branches, single-item counters, moved and re-grabbed blocks, mixed goals, locked functions, independent cursors after a partial scoreboard restore, and saved supplies. [Read the assertions](../tests/gameplay.py).
 
 The connected player sends packets for placement, button use, swapping hands, moving, looking, clicking and submitting a book. The harness also uses commands to set up fixtures, invoke tools and examine results.
 
 | Test file | What it verifies |
 | --- | --- |
-| [Player](../tests/player.py) | Placement, named functions, real-time Run and Reset, Instructor supplies, offhand returns, hotbar restoration, and shared names with distinct numbers. |
+| [Player](../tests/player.py) | Placement, named functions, real-time Run and Reset, Instructor supplies, offhand returns, missing or duplicate Instructor IDs, hotbar restoration, and shared names with distinct numbers. |
 | [Menus](../tests/menus.py) | Opens all nine wand pages, checks all 19 instruction grants and five building items, inspects Dev Book navigation and command components, applies all puzzle and bot goals, tests locks and opens both previews. |
 | [Bounds](../tests/bounds.py) | Grabs both handles, walks and turns to move them, crosses an axis, checks saved bounds under raised floors and low ceilings, and verifies that closing removes the overlay and leaves a neighbor untouched. |
 | [Cloning](../tests/cloning.py) | Checks preview shapes and expiry, single and signed grid pastes, inventory restoration, protection against changed copies, partial undo and retry, and source links for new and legacy puzzles. |

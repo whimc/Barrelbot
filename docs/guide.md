@@ -60,6 +60,8 @@ Hold the **Puzzle Wand** and press the swap-hands key (default **F**). Aim at an
    If a floor or ceiling covers a corner, the editor can shift its yellow handle one block into view. The outline still shows the saved bounds. Move the handle sideways to keep that height, or use **Inspect Puzzle** to check the exact coordinates.
 3. Place a **Barrelbot** away from the button. Test one **Move Forward** to check its heading. At run time, the puzzle finds bots and functions inside its bounds. Use `/function whimc:barrelbot/dev/inspect_puzzle` to check the link, bounds, goal and bot counts.
 4. Place an **Instructor** inside the bounds and stock it. Scan it with the wand to save its contents, or use **Puzzle → Set Puzzle Items** for all Instructors in the linked puzzle. Bound items return to their Instructor when a player leaves the area. Keep that box loaded and leave space for returns.
+
+   If supplies stay with the player, check for missing or duplicate Instructor IDs. The pack only returns a stack when one loaded box matches its positive ID. On a backup, collect outstanding items, confirm the full inventory, then use **Set Puzzle Items**. This saves the current stock and assigns an ID to a box that lacks one. Check the return with a freshly bound item.
 5. Test as a player. **Reset Puzzle** on the wand restores saved supplies and clears programs from unlocked bots and functions. Lock any preset programs first. **Puzzle → Reset All Puzzles** affects every loaded puzzle.
 
 **Assign Puzzle Name** temporarily replaces your hotbar with books. Open one, write the name on page one and click **Done**. Sneak to cancel. Renaming a copy also renames the other puzzles of that type.

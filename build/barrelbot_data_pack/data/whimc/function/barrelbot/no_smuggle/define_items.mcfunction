@@ -1,3 +1,6 @@
+execute unless score @s whimc.barrelbot.puzzle_id matches 1.. run return 0
+# When a teacher saves supplies, ensure the new bindings point to this box.
+execute unless score @s whimc.barrelbot.bot_id matches 1.. run function whimc:barrelbot/bot/allocate_id
 scoreboard players operation $temp whimc.barrelbot.puzzle_id = @s whimc.barrelbot.puzzle_id
 data remove storage whimc:storage Items
 function whimc:barrelbot/bot/read_block_items

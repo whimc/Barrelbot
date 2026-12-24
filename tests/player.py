@@ -190,9 +190,31 @@ def interactions(s):
         s.batch(run + f"function {BB}editor/edit_wand/edit_mode/pages/close",
                 "clear barreltester", run + f"function {BB}instructions/move_forward/give",
                 "item replace block 10 200 10 container.0 from entity barreltester weapon.mainhand",
+                "scoreboard players reset @e[tag=whimc.instructor] whimc.barrelbot.bot_id",
                 "clear barreltester", run + f"function {BB}dev/lock_puzzle_items")
         bound = 'book[custom_data~{barrelbot:{puzzle_item:true,instruction:"move_forward"}}]'
+        s.check("saving supplies recovers the missing Instructor ID",
+                "if score @e[tag=whimc.instructor,limit=1] whimc.barrelbot.bot_id matches 1..")
         s.check("bind instructor supplies", "if items block 10 200 10 container.0 " + bound)
+        # An invalid return address must not route supplies to a different class.
+        owner = "@e[tag=whimc.instructor,limit=1]"
+        target = "@e[tag=bbtest_duplicate,limit=1]"
+        bot_id = "whimc.barrelbot.bot_id"
+        send_back = run + f"function {BB}no_smuggle/return_all_items"
+        s.batch("item replace entity barreltester hotbar.0 from block 10 200 10 container.0",
+                "item replace block 10 200 10 container.0 with air",
+                f"scoreboard players operation $original {bot_id} = {owner} {bot_id}",
+                'summon item_display 11.5 200.5 10.5 {Tags:["whimc.instructor","bbtest_duplicate"]}',
+                f"scoreboard players operation {target} {bot_id} = $original {bot_id}", send_back)
+        s.check("duplicate Instructor IDs leave the supply with the player",
+                "if items entity barreltester hotbar.0 " + bound, "unless data block 10 200 10 Items[0]")
+        s.batch(f"kill {target}", f"scoreboard players set {owner} {bot_id} 0",
+                'item replace entity barreltester hotbar.0 with book[custom_data={barrelbot:{puzzle_item:1b,instructor_id:0}}]',
+                send_back)
+        s.check("zero is never a return destination", "if items entity barreltester hotbar.0 book",
+                "unless data block 10 200 10 Items[0]")
+        s.batch(f"scoreboard players operation {owner} {bot_id} = $original {bot_id}",
+                'data modify block 10 200 10 Items set from entity ' + owner + ' item.components."minecraft:custom_data".barrelbot.items')
         s.batch("gamemode survival barreltester",
                 "item replace entity barreltester hotbar.0 from block 10 200 10 container.0",
                 "item replace block 10 200 10 container.0 with air",

@@ -1,3 +1,5 @@
+# A partial scoreboard must not make multiple bots share a cursor.
+execute unless score @s whimc.barrelbot.bot_id matches 1.. run function whimc:barrelbot/bot/allocate_id
 scoreboard players operation @s whimc.barrelbot.puzzle_id = $temp whimc.barrelbot.puzzle_id
 scoreboard players operation $temp whimc.barrelbot.bot_id = @s whimc.barrelbot.bot_id
 execute on passengers run function whimc:barrelbot/bot/load_instructions
