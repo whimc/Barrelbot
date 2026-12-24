@@ -2,9 +2,11 @@
 
 [![Pack checks](https://github.com/whimc/Barrelbot/actions/workflows/checks.yml/badge.svg)](https://github.com/whimc/Barrelbot/actions/workflows/checks.yml)
 
-**A visual programming puzzle game for Minecraft Java Edition 26.3.** Put instruction items into a barrel, press **Run**, and watch the bot execute the program one slot at a time. The floating cursor shows which instruction ran. Press **Reset** to return to the start, change a step and try again.
+**Teach programming in Minecraft Java Edition 26.3.** Put instructions into a barrel, press **Run** and watch the bot follow them one slot at a time. The floating cursor shows which instruction ran. Press **Reset** to try another solution.
 
-[Play and teach](docs/guide.md) · [Upgrade an existing world](#upgrade-an-existing-world) · [Test the packs](docs/testing.md) · [Build a release](RELEASE.md)
+![A Barrelbot ready to move onto the lime goal. The stone button under the green Run label starts Puzzle 1.](docs/images/first-puzzle.png)
+
+[Try a puzzle](#try-a-one-step-puzzle) · [Build a course](#build-a-course) · [Teacher guide](docs/guide.md) · [Upgrade an existing world](#upgrade-an-existing-world) · [Test the packs](docs/testing.md) · [Build a release](RELEASE.md)
 
 ## Install the matching pair
 
@@ -28,19 +30,46 @@ Use a fresh Creative world with commands enabled. Stand on a flat, solid floor w
 /function whimc:barrelbot/instructions/move_forward/give
 ```
 
-Open the barrel, put **Move Forward** in the first slot and press the stone button. The bot should move onto lime concrete and smile. Press **Reset** to check that the bot returns with the instruction still inside.
+Face south and step back for a view like the one above. The commands create the button, bot and goal. The border and scenery in the screenshots are optional.
 
-## What you can build
-
-| For learners | For puzzle authors |
+| 1. Program the bot | 2. Run and reset |
 | --- | --- |
-| Navigate, turn, climb, lift and drop blocks, mine ice and place glass. | Lay out courses, resize puzzle bounds, name puzzles and stock Instructor boxes. |
-| Use block tests, conditions, counted loops, while loops and named functions. | Lock preset programs, add dispenser bots and choose common or per-bot goals. |
-| Trace execution, avoid a death ray and debug one move at a time. | Save supplies, return puzzle items at boundaries, preview and undo new copies, or update linked courses. |
+| ![The orange Move Forward arrow in the upper-left slot of the open barrel.](docs/images/first-slot.png) | ![The bot has moved forward and is smiling. Green particles mark success and the button now says Reset.](docs/images/first-reset.png) |
+| Open the barrel. Put the orange **Move Forward** arrow in the first slot, then close it. | Press the stone button under **Run**. The bot moves onto lime concrete and smiles. Press **Reset** to return it to the start with the arrow still in the barrel. |
 
-Get the **Puzzle Wand** with `/loot give @s loot whimc:edit_wand`. Hold it and press **F** for blocks, instructions, clone tools and the Dev Book. Right-click a puzzle button from a distance to select it and change the yellow outline. Match the name and number above the button to the selection shown above your hotbar. The **Dev Book** is available with `/function whimc:barrelbot/dev/give_dev_book`. The [teacher guide](docs/guide.md) covers the menus, program examples, success conditions and classroom resets.
+## Program a longer route
 
-[See the instruction palette](docs/images/palette.png) · [See the yellow editor](docs/images/yellow-editor.png) · [See a clone preview](docs/images/clone-preview.png)
+On a classroom course, take instructions from the yellow **Instructor** box. Fill the barrel from left to right, starting with the top row. For a goal two blocks ahead and one to the right, try **Move Forward → Move Forward → Turn Right → Move Forward**. Use separate slots for the two forward moves.
+
+With command access, get a Puzzle Wand using `/loot give @s loot whimc:edit_wand`. Hold it and press the swap-hands key (default **F**). Choose **Get instruction items**. Point at an icon to read its name above the hotbar, then right-click to take the item.
+
+<img src="docs/images/palette.png" width="720" alt="The wand’s 19 instructions. Mine Ice is selected in the middle row. Back and Exit occupy the two lower corners.">
+
+- **Movement and actions** let bots turn, climb, mine ice, move blocks or fire a death ray.
+- **Conditions and loops** let a bot react to the block ahead or repeat a sequence. Close each loop or condition with **End Code Block**.
+- **Functions** let several bots call a named sequence. See the [instruction list](docs/guide.md#choose-instructions) and [function example](docs/guide.md#reusable-functions).
+
+## Build a course
+
+Use **F → Get blocks** to place a Puzzle Button, Barrelbot, Instructor, Function or dispenser bot. The **Dev Book** is available from the same menu or with `/function whimc:barrelbot/dev/give_dev_book`.
+
+### Select and resize a puzzle
+
+Right-click the button with the wand from beyond normal block reach. Match the name and number above the button to **Selected** above your hotbar. In this example, both say **First Steps #1**. Purple particles mark the selected button.
+
+<img src="docs/images/yellow-editor.png" width="720" alt="The First Steps number 1 button, yellow floor highlight, outline and two large yellow corner handles.">
+
+Choose **Toggle Size Editor**. Right-click a solid yellow corner, move it by looking or walking, then right-click again to release it. Include the floor, bots, Instructor and functions. Leave neighboring puzzles outside the outline. Scan the button again to switch the editor off.
+
+Use **Assign Puzzle Name** and **Set Success Condition** on the button. Stock the Instructor and save the supplies with **Dev Book → Puzzle → Set Puzzle Items**. The [teacher guide](docs/guide.md#build-a-puzzle) covers item returns, locked programs, dispenser bots and per-bot goals.
+
+### Preview and copy a course
+
+Select the source, stand where the new button should go and choose **Dev Book → Clone → Preview Puzzle**. Step back to check the gold outline. The preview lasts eight seconds and leaves the terrain unchanged.
+
+<img src="docs/images/clone-preview.png" width="720" alt="The proposed copy is outlined in gold on the left. The original First Steps puzzle is on the right. Chat shows the proposed coordinates.">
+
+Return to the intended button location and choose **Paste Puzzle**. **Cascade Clone** lays out a grid for a class. Each copy gets its own number. **Undo Last Clone** can restore the most recent new paste before another successful paste, reload or restart. **Propagate Changes** overwrites linked copies and cannot be undone. [Check the space requirements and backup steps](docs/guide.md#make-classroom-copies) first.
 
 ## Upgrade an existing world
 
