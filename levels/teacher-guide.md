@@ -2,9 +2,13 @@
 
 [Print the illustrated key](Maryville-teacher-key.pdf) · [Hand out the student cards](Maryville-student-cards.pdf) · [Open the classroom setup guide](README.md) · [Download the world](Barrelbot-Classroom-26.3.zip?raw=true)
 
+<img align="right" src="../docs/images/art/burst.png" width="140" alt="A smiling Barrelbot inside a yellow comic burst">
+
 The eight activities are built into **Barrelbot Classroom** for Minecraft Java 26.3. Give students the cards and keep this key for yourself. Ask them to trace a route with a finger before pressing **Run**. Expand a solution below when they are ready to compare programs.
 
 Use `/trigger courses set 3` for the Lab menu. For a direct jump, use the travel number from the table. For example, `/trigger courses set 31` opens The Mixed-Up Mail.
+
+<br clear="right">
 
 | Card | Skill | Travel | Estimated time |
 | --- | --- | --- | --- |
@@ -27,6 +31,13 @@ Use `/trigger courses set 3` for the Lab menu. For a direct jump, use the travel
 - **IF** means If Block Ahead. Place the sample block in the very next slot. It checks at barrel height.
 - On 6, 7 and 8, **stand on blue and orange** before pressing Run. Hold still until both check-in bots move. If either stays behind, press Reset and retry. All four bots must reach lime. For solo practice, choose 6P, 7P or 8P.
 - **Reset** brings the bots back and keeps the program. On 5, 7 and 7P, replace mined ice with **Blue Ice** after Reset to restore the three-hit challenge. Keep a fresh copy of the world for a whole-class restart.
+
+### Match the icons to the slots
+
+| Forward | Left | Right | Loop | IF | End |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="../docs/images/art/forward.png" width="44" alt=""> | <img src="../docs/images/art/left.png" width="44" alt=""> | <img src="../docs/images/art/right.png" width="44" alt=""> | <img src="../docs/images/art/loop.png" width="44" alt=""> | <img src="../docs/images/art/if.png" width="44" alt=""> | <img src="../docs/images/art/end.png" width="44" alt=""> |
+| Move Forward | Turn Left | Turn Right | Counter Loop | If Block Ahead | End Code Block |
 
 ## 1. The Mixed-Up Mail
 
@@ -297,5 +308,7 @@ One square. Both IFs skip their turns, but slot 9 still runs. Ask partners to dr
 </details>
 
 ## Building another copy
+
+<img align="right" src="../docs/images/art/happy.png" width="84" alt="Barrelbot smiling">
 
 The downloadable world already contains the check-in bots and Scout. For a custom classroom, see the [teacher key](Maryville-teacher-key.pdf) for the check-in layout, the [setup commands](Maryville-commands.txt) for the pad sensors and the [editor guide](../docs/guide.md) for bounds, supplies and copies. The [puzzle definitions](lab.py) include each grid and a tested solution.

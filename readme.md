@@ -4,7 +4,11 @@
 
 **Teach programming in Minecraft Java Edition 26.3.** Put instructions into a barrel, press **Run** and watch the bot follow them one slot at a time. The floating cursor shows which instruction ran. Press **Reset** to try another solution.
 
-![A Barrelbot ready to move onto the lime goal. The stone button under the green Run label starts Puzzle 1.](docs/images/first-puzzle.png)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=7PEeWMxOHKM"><img src="docs/images/art/trailer.png" width="600" alt="Watch Introducing Barrel.bot, the WHIMC trailer, on YouTube"></a>
+  <br>
+  <strong><a href="https://www.youtube.com/watch?v=7PEeWMxOHKM">▶ Watch the Barrelbot trailer</a></strong> · <a href="https://whimcproject.web.illinois.edu/data-collection-instruments-and-methodology/barrelbot/">WHIMC research and curriculum</a>
+</p>
 
 [Classroom world](#play-the-classroom-world) · [Try a puzzle](#try-a-one-step-puzzle) · [Build a course](#build-a-course) · [Teacher guide](docs/guide.md) · [Upgrade an existing world](#upgrade-an-existing-world) · [Test the packs](docs/testing.md) · [Build a release](RELEASE.md)
 
@@ -41,7 +45,9 @@ Use a fresh Creative world with commands enabled. Stand on a flat, solid floor w
 /function whimc:barrelbot/instructions/move_forward/give
 ```
 
-Face south and step back for a view like the one above. The commands create the button, bot and goal. The border and scenery in the screenshots are optional.
+Face south and step back for a view like this one. The commands create the button, bot and goal. The border and scenery in the screenshots are optional.
+
+![A Barrelbot ready to move onto the lime goal. The stone button under the green Run label starts Puzzle 1.](docs/images/first-puzzle.png)
 
 | 1. Program the bot | 2. Run and reset |
 | --- | --- |
@@ -50,7 +56,13 @@ Face south and step back for a view like the one above. The commands create the 
 
 ## Program a longer route
 
-On a classroom course, take instructions from the yellow **Instructor** box. Fill the barrel from left to right, starting with the top row. For a goal two blocks ahead and one to the right, try **Move Forward → Move Forward → Turn Right → Move Forward**. Use separate slots for the two forward moves.
+On a classroom course, take instructions from the yellow **Instructor** box. Fill the barrel from left to right, starting with the top row. For a goal two blocks ahead and one to the right, place one item in each of the first four slots.
+
+| 1 · Move Forward | 2 · Move Forward | 3 · Turn Right | 4 · Move Forward |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/art/forward.png" width="52" alt=""> | <img src="docs/images/art/forward.png" width="52" alt=""> | <img src="docs/images/art/right.png" width="52" alt=""> | <img src="docs/images/art/forward.png" width="52" alt=""> |
+
+The orange arrow means **forward** in the direction the bot faces. The blue arrow turns the bot in place.
 
 With command access, get a Puzzle Wand using `/loot give @s loot whimc:edit_wand`. Hold it and press the swap-hands key (default **F**). Choose **Get instruction items**. Point at an icon to read its name above the hotbar, then right-click to take the item.
 
@@ -92,6 +104,8 @@ Return to the intended button location and choose **Paste Puzzle**. **Cascade Cl
 
 ## Upgrade an existing world
 
+<img align="right" src="docs/images/art/alert.png" width="90" alt="Barrelbot with a warning mark">
+
 1. Stop running puzzles, close editor menus, return supplies and make a complete backup. Test on a **copy** of the world. Keep the original for rollback. On a multiworld server, preserve the main world’s saved data, including `data/scoreboard.dat` and `data/command_storage_whimc.dat` in 1.20.4. A course folder alone can lack the puzzle IDs and names.
 2. Replace the previous Barrelbot data and resource packs. Remove duplicate folders and ZIPs. Start the copy in 26.3, enable the matching assets, then obtain fresh copies of the wand and Dev Book. Existing books can retain old embedded commands.
 3. Visit each course, link to the button and run `/function whimc:barrelbot/dev/inspect_puzzle`. Check the bounds, bot count and goal. Confirm that both the puzzle ID and type ID are positive before updating linked copies. Try a known solution and use the button to reset it.
@@ -106,4 +120,4 @@ The checked-in [data pack](build/barrelbot_data_pack) and [resource pack](build/
 
 See [AGENTS.md](AGENTS.md), [contributing](CONTRIBUTING.md), [test coverage](docs/testing.md) and [release instructions](RELEASE.md). Report bugs with a small synthetic puzzle and omit player identities and private world data.
 
-Created by Kobe Duda for WHIMC. See the [MIT license](LICENSE), [ownership guidance](LICENSING.md) and [asset credits](build/barrelbot_resource_pack/ASSET-CREDITS.txt).
+Created by Kobe Duda for WHIMC. See the [WHIMC illustrations and trailer credits](docs/images/art/README.md), [MIT license](LICENSE), [ownership guidance](LICENSING.md) and [asset credits](build/barrelbot_resource_pack/ASSET-CREDITS.txt).

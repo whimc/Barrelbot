@@ -1,15 +1,34 @@
 # Playing and teaching with Barrelbot
 
+[Watch the trailer](https://www.youtube.com/watch?v=7PEeWMxOHKM) · [Classroom world and setup](../levels/README.md) · [Puzzle Lab solutions](../levels/teacher-guide.md)
+
 ## Solve a puzzle
+
+| Predict | Check | Celebrate |
+| :---: | :---: | :---: |
+| <img src="images/art/eyes.png" width="94" alt="Barrelbot looking ahead"> | <img src="images/art/alert.png" width="94" alt="Barrelbot with a warning mark"> | <img src="images/art/happy.png" width="94" alt="Barrelbot smiling"> |
+| Which way will the first arrow take the bot? | Which slot surprised you? | Can you explain why the bot reached its goal? |
 
 1. Find the **Run** button, the bot's face and the target. The default goal is to stand on lime concrete. Check which way the bot faces before predicting its first move.
 2. Take instruction items from the yellow **Instructor** box. Open the barrel and fill its slots from the top left, moving across each row. Put repeated moves in separate slots.
 3. Press **Run**. Follow the cursor above the bot and compare each step with your prediction. Happy faces and green particles signal success.
 4. Press the same button, now labeled **Reset**, to return the bot to its start with your program intact. Change one step and try again.
 
-For a goal two blocks ahead and one block to the right, try **Move Forward → Move Forward → Turn Right → Move Forward**. A turn changes the bot’s direction in place.
+For a goal two blocks ahead and one block to the right, try this four-slot program.
+
+| 1 · Move Forward | 2 · Move Forward | 3 · Turn Right | 4 · Move Forward |
+| :---: | :---: | :---: | :---: |
+| <img src="images/art/forward.png" width="52" alt=""> | <img src="images/art/forward.png" width="52" alt=""> | <img src="images/art/right.png" width="52" alt=""> | <img src="images/art/forward.png" width="52" alt=""> |
+
+The straight arrow always means forward. A curved arrow turns the bot in place.
 
 ## Choose instructions
+
+Read a program one slot at a time. In the example below, the bot checks for stone before it turns. The final move runs either way.
+
+| 1 · If Block Ahead | 2 · Sample | 3 · Turn Left | 4 · End Code Block | 5 · Move Forward |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="images/art/if.png" width="44" alt=""> | **Stone** | <img src="images/art/left.png" width="44" alt=""> | <img src="images/art/end.png" width="44" alt=""> | <img src="images/art/forward.png" width="44" alt=""> |
 
 | Instruction | What happens |
 | --- | --- |
@@ -20,7 +39,7 @@ For a goal two blocks ahead and one block to the right, try **Move Forward → M
 | Grab Any Block | Lift a wider range of blocks. Keep valuable builds outside the course. |
 | Drop Block | Put the top carried block into the empty space ahead. |
 | Place Block | Create black stained glass in the empty space ahead. |
-| Mine Ice | Scan up to three blocks ahead. Each hit changes blue ice to packed ice, packed ice to ice, or lifts ordinary ice onto the bot. |
+| Mine Ice | Scan up to three blocks ahead. Each hit changes blue ice to packed ice, packed ice to ice, or lifts ordinary ice onto the bot. Reset preserves the changed ice type. |
 | Death Ray | Short-circuit a bot in the beam, normally within three blocks. |
 | If Block Ahead, If Block NOT Ahead | Put a sample block item in the next slot. Run the enclosed steps if the block matches, or fails to match for NOT. |
 | If Statement | Run the enclosed steps once when the supplied condition holds. |
@@ -29,7 +48,7 @@ For a goal two blocks ahead and one block to the right, try **Move Forward → M
 | End Code Block | Close one conditional or loop. Use one per opening instruction, innermost first. |
 | Linked function item | Run a named sequence and return to the next slot. |
 
-Try **If Block Ahead → Stone → Turn Left → End Code Block → Move Forward**. The bot turns only if it sees stone. To test two blocks ahead, insert a **Move Forward** item between the test and the stone. It moves the test point, leaving the bot in place.
+To adapt the example to test two blocks ahead, insert a **Move Forward** item between the test and the stone. It moves the test point, leaving the bot in place.
 
 ## Build a puzzle
 
