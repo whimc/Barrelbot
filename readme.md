@@ -10,7 +10,7 @@
 
 ## Play the classroom world
 
-[Download Barrelbot Classroom for Java 26.3](levels/Barrelbot-Classroom-26.3.zip?raw=true) · [Course guide](levels/README.md) · [Student cards](levels/Maryville-student-cards.pdf) · [Teacher key](levels/Maryville-teacher-key.pdf)
+[Download Barrelbot Classroom for Java 26.3](levels/Barrelbot-Classroom-26.3.zip?raw=true) · [Course guide](levels/README.md) · [Student cards](levels/Maryville-student-cards.pdf) · [Illustrated solutions](levels/teacher-guide.md) · [Teacher PDF](levels/Maryville-teacher-key.pdf)
 
 Extract the outer ZIP into your Minecraft **saves** folder. Open **Barrelbot Classroom** in Singleplayer. Both v16 packs are included. Press **T** to choose a lesson in chat or use `/trigger courses` to reopen the menu.
 

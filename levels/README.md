@@ -1,6 +1,6 @@
 # Barrelbot Classroom
 
-[Download the classroom world](Barrelbot-Classroom-26.3.zip?raw=true) · [Student cards](Maryville-student-cards.pdf) · [Teacher key](Maryville-teacher-key.pdf)
+[Download the classroom world](Barrelbot-Classroom-26.3.zip?raw=true) · [Student cards](Maryville-student-cards.pdf) · [Illustrated solutions](teacher-guide.md) · [Teacher PDF](Maryville-teacher-key.pdf)
 
 **Minecraft Java 26.3** · 25 playable stations · Barrelbot v16 included
 
@@ -42,7 +42,7 @@ Open **Maryville** with `/trigger courses set 2` or **Puzzle Lab** with `/trigge
 
 ### Puzzle Lab
 
-Print the [eight student cards](Maryville-student-cards.pdf) before class. The [teacher key](Maryville-teacher-key.pdf) includes solutions and discussion prompts. The [check-in commands](Maryville-commands.txt) are only for teachers building their own copies.
+Print the [eight student cards](Maryville-student-cards.pdf) before class. The [teacher guide](teacher-guide.md) shows each board and lets you reveal solutions one at a time. The [printable key](Maryville-teacher-key.pdf) shows the instruction icons and numbered slots on one page per challenge. The [check-in commands](Maryville-commands.txt) are only for teachers building their own copies.
 
 | Card | Challenge | Travel |
 | --- | --- | --- |
@@ -58,6 +58,8 @@ Print the [eight student cards](Maryville-student-cards.pdf) before class. The [
 ![One Brain, Two Bots with Scout on the left, two colored pads beside Run and the yellow supplies on the right.](../docs/images/lab-scout.png)
 
 **For two players**, work on the same board. Stand on the blue and orange pads, one player per pad, before pressing **Run**. Stay there while the two check-in bots move. Both check-in bots and both route bots must reach their goals. The stations marked **6P**, **7P** and **8P** let one person test both routes without the check-in bots.
+
+**Between groups**, press Reset and check the ice on 5, 7 and 7P. Mined blocks keep their current ice type. Replace them with Blue Ice to restore the three-hit challenge.
 
 ## Host a class
 
