@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Server:
-    def __init__(self, directory, jar, classic, java="java"):
+    def __init__(self, directory, jar, classic, java="java", *, level_properties="", players=("barreltester",)):
         self.classic = classic
         self.messages = queue.Queue()
         self.log = []
@@ -35,12 +35,15 @@ class Server:
             "online-mode=false\nwhite-list=true\nnetwork-compression-threshold=-1\n"
             "pause-when-empty-seconds=-1\nview-distance=3\nsimulation-distance=3\n"
             "spawn-protection=0\nlevel-seed=341\ndifficulty=peaceful\n"
+            + level_properties
         )
         # Minecraft uses a name-based UUID for an offline player. Seed the
         # allowlist locally so tests never look up this fixture as an account.
-        digest = hashlib.md5(b"OfflinePlayer:barreltester", usedforsecurity=False).digest()
-        profile = {"name": "barreltester", "uuid": str(uuid.UUID(bytes=digest, version=3))}
-        (directory / "whitelist.json").write_text(json.dumps([profile]))
+        profiles = []
+        for name in players:
+            digest = hashlib.md5(f"OfflinePlayer:{name}".encode(), usedforsecurity=False).digest()
+            profiles.append({"name": name, "uuid": str(uuid.UUID(bytes=digest, version=3))})
+        (directory / "whitelist.json").write_text(json.dumps(profiles))
         self.process = subprocess.Popen(
             [java, "-Xmx1500M", "-jar", str(jar.resolve()), "nogui"],
             cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE,

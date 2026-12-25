@@ -28,10 +28,11 @@ jobs:
           java-version: '25'
       - name: Check pack references, models, textures and archive contents
         run: |
-          python -m compileall -q scripts tests
+          python -m compileall -q scripts tests levels
           python scripts/package_release.py
           python scripts/check_packs.py
           python scripts/check_resources.py
+          python levels/classroom.py --check
       - name: Run the packaged data pack in Minecraft 26.3 GameTest
         run: |
           curl --fail --silent --show-error --location --retry 3 \

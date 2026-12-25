@@ -1,0 +1,1256 @@
+{
+  "1": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          -2,
+          0,
+          -1
+        ],
+        "facing": "E",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          0,
+          -1,
+          1
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 3,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "2": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          -4,
+          0,
+          -1
+        ],
+        "facing": "E",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          0,
+          -1,
+          1
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 0,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 1,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 2,
+            "count": 14,
+            "item": "book",
+            "instruction": "move_forward"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "3": {
+    "goal": "touch_observer",
+    "bots": [
+      {
+        "pos": [
+          -6,
+          0,
+          -1
+        ],
+        "facing": "E",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          0,
+          -1,
+          1
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": 3
+          },
+          {
+            "slot": 1,
+            "count": 8,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 2,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 3,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 4,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "4": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          0,
+          0,
+          -1
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          1,
+          -1,
+          0
+        ],
+        "facing": "E",
+        "stock": [
+          {
+            "slot": 3,
+            "count": 9,
+            "item": "book",
+            "instruction": "counter_loop"
+          },
+          {
+            "slot": 4,
+            "count": 64,
+            "item": "white_concrete"
+          },
+          {
+            "slot": 5,
+            "count": 9,
+            "item": "book",
+            "instruction": "end_code_block"
+          },
+          {
+            "slot": 12,
+            "count": 3,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 13,
+            "count": 64,
+            "item": "black_concrete"
+          },
+          {
+            "slot": 14,
+            "count": 3,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 22,
+            "count": 50,
+            "item": "book",
+            "instruction": "move_forward"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "5": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          -1,
+          0,
+          -2
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          0,
+          -1,
+          1
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 9,
+            "count": 1,
+            "item": "book",
+            "instruction": "if",
+            "condition": "if block ~ ~-1 ~ gold_block",
+            "description": "if gold block below"
+          },
+          {
+            "slot": 10,
+            "count": 3,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 11,
+            "count": 2,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "6": {
+    "goal": "touch_observer",
+    "bots": [
+      {
+        "pos": [
+          0,
+          0,
+          -1
+        ],
+        "facing": "W",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          0,
+          -1,
+          1
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "if",
+            "condition": "positioned ~ ~-1 ~ if block ^ ^ ^1 minecraft:black_concrete",
+            "description": "IF black ahead"
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "book",
+            "instruction": "if",
+            "condition": "positioned ~ ~-1 ~ if block ^ ^ ^1 minecraft:white_concrete",
+            "description": "IF white ahead"
+          },
+          {
+            "slot": 2,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 3,
+            "count": 4,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 4,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 9,
+            "count": 2,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 10,
+            "count": 3,
+            "item": "book",
+            "instruction": "counter_loop"
+          },
+          {
+            "slot": 11,
+            "count": 7,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "7": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          -1,
+          0,
+          -1
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          -1,
+          -1,
+          0
+        ],
+        "facing": "E",
+        "stock": [
+          {
+            "slot": 0,
+            "count": 30,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 2,
+            "count": 3,
+            "item": "book",
+            "instruction": "counter_loop"
+          },
+          {
+            "slot": 3,
+            "count": 3,
+            "item": "book",
+            "instruction": "if",
+            "condition": "if block ^ ^ ^1 air",
+            "description": "IF air front"
+          },
+          {
+            "slot": 9,
+            "count": 6,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 11,
+            "count": 3,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 12,
+            "count": 3,
+            "item": "book",
+            "instruction": "if",
+            "condition": "if block ~ ~-1 ~ gold_block",
+            "description": "if gold block below"
+          },
+          {
+            "slot": 13,
+            "count": 16,
+            "item": "book",
+            "instruction": "end_code_block"
+          },
+          {
+            "slot": 18,
+            "count": 6,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 21,
+            "count": 3,
+            "item": "book",
+            "instruction": "if",
+            "condition": "positioned ~ ~-1 ~ if block ^ ^ ^1 minecraft:white_concrete",
+            "description": "IF white ahead"
+          },
+          {
+            "slot": 22,
+            "count": 3,
+            "item": "book",
+            "instruction": "if",
+            "condition": "positioned ~ ~-1 ~ if block ^ ^ ^1 minecraft:black_concrete",
+            "description": "IF black ahead"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "8": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          1,
+          0,
+          0
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          1,
+          -1,
+          1
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 3,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 4,
+            "count": 1,
+            "item": "book",
+            "instruction": "place_block"
+          },
+          {
+            "slot": 5,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          },
+          {
+            "slot": 12,
+            "count": 5,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 13,
+            "count": 5,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 14,
+            "count": 5,
+            "item": "book",
+            "instruction": "turn_left"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "9": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          0,
+          0,
+          -7
+        ],
+        "facing": "S",
+        "dispenser": true,
+        "locked": true,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 3,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 4,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 5,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 6,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          0,
+          0,
+          -1
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          0,
+          -1,
+          1
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 0,
+            "count": 16,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 1,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 2,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_right"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "10": {
+    "goal": "touch_observer",
+    "bots": [
+      {
+        "pos": [
+          -6,
+          0,
+          -11
+        ],
+        "facing": "S",
+        "dispenser": true,
+        "locked": true,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 4,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 5,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 7,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -6,
+          0,
+          -1
+        ],
+        "facing": "E",
+        "dispenser": true,
+        "locked": true,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 3,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 4,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 5,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          1,
+          0,
+          -1
+        ],
+        "facing": "W",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      },
+      {
+        "pos": [
+          4,
+          0,
+          -11
+        ],
+        "facing": "W",
+        "dispenser": true,
+        "locked": true,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 3,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 4,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 5,
+            "count": 1,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 6,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 7,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          0,
+          -1,
+          1
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 2,
+            "count": 2,
+            "item": "book",
+            "instruction": "if",
+            "condition": "positioned ~ ~-1 ~ if block ^ ^ ^1 minecraft:white_concrete",
+            "description": "IF white ahead"
+          },
+          {
+            "slot": 6,
+            "count": 2,
+            "item": "book",
+            "instruction": "end_code_block"
+          },
+          {
+            "slot": 11,
+            "count": 2,
+            "item": "book",
+            "instruction": "if",
+            "condition": "positioned ~ ~-1 ~ if block ^ ^ ^1 minecraft:black_concrete",
+            "description": "IF black ahead"
+          },
+          {
+            "slot": 15,
+            "count": 2,
+            "item": "book",
+            "instruction": "end_code_block"
+          },
+          {
+            "slot": 19,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": 3
+          },
+          {
+            "slot": 20,
+            "count": 2,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 21,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 22,
+            "count": 24,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 23,
+            "count": 2,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 24,
+            "count": 2,
+            "item": "book",
+            "instruction": "end_code_block"
+          },
+          {
+            "slot": 25,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "11": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          0,
+          0,
+          -1
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": []
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          -1,
+          -1,
+          0
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 3,
+            "count": 2,
+            "item": "book",
+            "instruction": "if",
+            "condition": "if block ^ ^ ^1 air",
+            "description": "IF air front"
+          },
+          {
+            "slot": 4,
+            "count": 2,
+            "item": "book",
+            "instruction": "if",
+            "condition": "positioned ~ ~-1 ~ if block ^ ^ ^1 minecraft:white_concrete",
+            "description": "IF white ahead"
+          },
+          {
+            "slot": 5,
+            "count": 2,
+            "item": "book",
+            "instruction": "if",
+            "condition": "positioned ~ ~-1 ~ if block ^ ^ ^1 minecraft:black_concrete",
+            "description": "IF black ahead"
+          },
+          {
+            "slot": 6,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 11,
+            "count": 2,
+            "item": "book",
+            "instruction": "place_block"
+          },
+          {
+            "slot": 12,
+            "count": 3,
+            "item": "book",
+            "instruction": "counter_loop"
+          },
+          {
+            "slot": 13,
+            "count": 6,
+            "item": "book",
+            "instruction": "death_ray"
+          },
+          {
+            "slot": 14,
+            "count": 14,
+            "item": "book",
+            "instruction": "end_code_block"
+          },
+          {
+            "slot": 15,
+            "count": 2,
+            "item": "book",
+            "instruction": "move_down"
+          },
+          {
+            "slot": 20,
+            "count": 2,
+            "item": "barrel",
+            "block": "barrelbot"
+          },
+          {
+            "slot": 21,
+            "count": 16,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 22,
+            "count": 32,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 23,
+            "count": 16,
+            "item": "book",
+            "instruction": "turn_right"
+          },
+          {
+            "slot": 24,
+            "count": 2,
+            "item": "barrel",
+            "block": "barrelbot"
+          }
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "12": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          -6,
+          0,
+          -4
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "cake",
+            "instruction": "function",
+            "name": "place one in each block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -1,
+          0,
+          -4
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "cake",
+            "instruction": "function",
+            "name": "place one in each block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          4,
+          0,
+          -4
+        ],
+        "facing": "N",
+        "dispenser": false,
+        "locked": false,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "cake",
+            "instruction": "function",
+            "name": "place one in each block"
+          }
+        ]
+      }
+    ],
+    "instructors": [
+      {
+        "pos": [
+          1,
+          -1,
+          0
+        ],
+        "facing": "S",
+        "stock": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "cake",
+            "instruction": "function",
+            "name": "place one in each block"
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "cake",
+            "instruction": "function",
+            "name": "place one in each block"
+          },
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "cake",
+            "instruction": "function",
+            "name": "place one in each block"
+          },
+          {
+            "slot": 3,
+            "count": 1,
+            "item": "cake",
+            "instruction": "function",
+            "name": "place one in each block"
+          },
+          {
+            "slot": 12,
+            "count": 4,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 13,
+            "count": 32,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 14,
+            "count": 4,
+            "item": "book",
+            "instruction": "turn_right"
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "pos": [
+          -3,
+          0,
+          1
+        ],
+        "name": "place one in each block",
+        "item": "cake",
+        "locked": false,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          }
+        ]
+      }
+    ]
+  },
+  "if_demo": {
+    "goal": "touch_green",
+    "bots": [
+      {
+        "pos": [
+          -1,
+          0,
+          -2
+        ],
+        "facing": "E",
+        "dispenser": false,
+        "locked": false,
+        "program": [
+          {
+            "slot": 0,
+            "count": 1,
+            "item": "book",
+            "instruction": "loop",
+            "cycles": -1
+          },
+          {
+            "slot": 1,
+            "count": 1,
+            "item": "book",
+            "instruction": "if",
+            "condition": "if block ^ ^-1 ^1 white_concrete",
+            "description": "if block in front is white"
+          },
+          {
+            "slot": 2,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 3,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 4,
+            "count": 1,
+            "item": "book",
+            "instruction": "move_forward"
+          },
+          {
+            "slot": 5,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          },
+          {
+            "slot": 6,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 7,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 8,
+            "count": 1,
+            "item": "book",
+            "instruction": "turn_left"
+          },
+          {
+            "slot": 9,
+            "count": 1,
+            "item": "book",
+            "instruction": "end_code_block"
+          }
+        ]
+      }
+    ],
+    "instructors": [],
+    "functions": []
+  }
+}
