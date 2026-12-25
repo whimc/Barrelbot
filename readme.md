@@ -6,11 +6,22 @@
 
 ![A Barrelbot ready to move onto the lime goal. The stone button under the green Run label starts Puzzle 1.](docs/images/first-puzzle.png)
 
-[Try a puzzle](#try-a-one-step-puzzle) · [Build a course](#build-a-course) · [Teacher guide](docs/guide.md) · [Upgrade an existing world](#upgrade-an-existing-world) · [Test the packs](docs/testing.md) · [Build a release](RELEASE.md)
+[Classroom world](#play-the-classroom-world) · [Try a puzzle](#try-a-one-step-puzzle) · [Build a course](#build-a-course) · [Teacher guide](docs/guide.md) · [Upgrade an existing world](#upgrade-an-existing-world) · [Test the packs](docs/testing.md) · [Build a release](RELEASE.md)
+
+## Play the classroom world
+
+[Download Barrelbot Classroom for Java 26.3](levels/Barrelbot-Classroom-26.3.zip?raw=true) · [Course guide](levels/README.md) · [Student cards](levels/Maryville-student-cards.pdf) · [Teacher key](levels/Maryville-teacher-key.pdf)
+
+Extract the outer ZIP into your Minecraft **saves** folder. Open **Barrelbot Classroom** in Singleplayer. Both v16 packs are included. Press **T** to choose a lesson in chat or use `/trigger courses` to reopen the menu.
+
+| Maryville | Puzzle Lab |
+| --- | --- |
+| ![The Maryville starting board with four moves to lime.](docs/images/maryville-first.png) | ![Two check-in pads, the Scout function and supplies for the partner puzzle.](docs/images/lab-scout.png) |
+| Try the 12 original lessons and IF demo, from a four-step route to three bots sharing a function. | Try eight new challenges, including three for partners. Choose **6P**, **7P** or **8P** to practice both roles alone. |
 
 ## Install the matching pair
 
-Use both **v16** ZIPs from the same build. On the [Releases page](https://github.com/whimc/Barrelbot/releases), check for **Minecraft 26.3** before downloading. Older releases target earlier game versions. Before publication, download the **barrelbot-packs** artifact from a passing [CI run](https://github.com/whimc/Barrelbot/actions/workflows/checks.yml) and unpack the outer archive, or [build locally](RELEASE.md).
+Use both **v16** ZIPs from the same build. On the [Releases page](https://github.com/whimc/Barrelbot/releases), check for **Minecraft 26.3** before downloading. Older releases target earlier game versions. For a development build, download the **barrelbot-packs** artifact from a passing [CI run](https://github.com/whimc/Barrelbot/actions/workflows/checks.yml) and unpack the outer archive, or [build locally](RELEASE.md).
 
 | File | Where it goes |
 | --- | --- |

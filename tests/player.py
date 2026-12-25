@@ -34,13 +34,13 @@ def string(value):
 
 
 class Player:
-    def __init__(self, port):
+    def __init__(self, port, name="barreltester"):
         self.socket = socket.create_connection(("127.0.0.1", port), timeout=20)
         self.reader = self.socket.makefile("rb")
         self.sequence = 0
         self.entities = {}
         self.send(0, varint(777) + string("127.0.0.1") + struct.pack(">H", port) + varint(2))
-        self.send(0, string("barreltester") + uuid.UUID(int=1).bytes)
+        self.send(0, string(name) + uuid.uuid4().bytes)
         packet, _ = self.read()
         if packet != 2:
             raise RuntimeError(f"Unexpected login packet {packet}")
@@ -105,6 +105,8 @@ class Player:
                   + varint(self.sequence))
 
     def close(self):
+        self.socket.shutdown(socket.SHUT_RDWR)
+        self.thread.join(timeout=3)
         self.socket.close()
         self.reader.close()
 
@@ -272,5 +274,4 @@ def interactions(s):
         diagnostics(s)
         chunks(s)
     finally:
-        player.socket.shutdown(socket.SHUT_RDWR)
         player.close()

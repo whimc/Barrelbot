@@ -1,0 +1,14 @@
+Maryville | Two-player check-in for cards 6, 7 and 8
+
+Use one command at a time in Minecraft chat. Run the set once per check-in bot.
+Both bots face north with a player pad one block south and a lime goal one block north.
+Place the items in order in slots 1, 2 and 3. Lock each bot with the wand.
+
+/function whimc:barrelbot/instructions/if/give {condition:"align xyz positioned ~ ~ ~1 if entity @a[gamemode=!spectator,dx=0,dy=0,dz=0]",description:"Player on pad behind me"}
+/function whimc:barrelbot/instructions/move_forward/give
+/function whimc:barrelbot/instructions/end_code_block/give
+
+Card 8 | To link paper renamed Scout, hold it beside the named Function box and run
+/function whimc:barrelbot/dev/link_function_item
+
+Use a world copy. No command blocks or extra plugin are needed.
