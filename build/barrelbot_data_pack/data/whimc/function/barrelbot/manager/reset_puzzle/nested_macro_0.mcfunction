@@ -1,3 +1,4 @@
-$execute as @e[type=minecraft:item_display,tag=whimc.instructor,x=$(min_x),y=$(min_y),z=$(min_z),dx=$(vol_x),dy=$(vol_y),dz=$(vol_z)] at @s run data modify block ~ ~ ~ Items set from entity @s item.components."minecraft:container"
+$execute as @e[type=minecraft:item_display,tag=whimc.instructor,x=$(min_x),y=$(min_y),z=$(min_z),dx=$(vol_x),dy=$(vol_y),dz=$(vol_z)] at @s run function whimc:barrelbot/block/instructor/legacy/migrate
+$execute as @e[type=minecraft:item_display,tag=whimc.instructor,x=$(min_x),y=$(min_y),z=$(min_z),dx=$(vol_x),dy=$(vol_y),dz=$(vol_z)] at @s run data modify block ~ ~ ~ Items set from entity @s item.components."minecraft:custom_data".barrelbot.items
 $execute as @e[type=minecraft:item_display,tag=whimc.barrelbot,x=$(min_x),y=$(min_y),z=$(min_z),dx=$(vol_x),dy=$(vol_y),dz=$(vol_z),tag=!whimc.barrelbot.locked] at @s run data modify block ~ ~ ~ Items set value []
-$execute as @e[type=minecraft:marker,tag=whimc.barrelbot.function,x=$(min_x),y=$(min_y),z=$(min_z),dx=$(vol_x),dy=$(vol_y),dz=$(vol_z)] at @s run data modify block ~ ~ ~ Items set value []
+$execute as @e[type=minecraft:marker,tag=whimc.barrelbot.function,tag=!whimc.barrelbot.function.locked,x=$(min_x),y=$(min_y),z=$(min_z),dx=$(vol_x),dy=$(vol_y),dz=$(vol_z)] at @s run data modify block ~ ~ ~ Items set value []

@@ -4,3 +4,4 @@ execute as @e[type=marker, tag=whimc.barrelbot.function] at @s if block ~ ~ ~ ai
 execute as @e[type=text_display, tag=whimc.barrelbot.puzzle_manager] at @s if block ~ ~ ~ air run function whimc:barrelbot/manager/delete_puzzle
 execute as @e[type=text_display, tag=whimc.barrelbot.puzzle_manager] run function whimc:barrelbot/puzzle_instance/register
 scoreboard players set #slow_tick whimc.dummy 0
+execute as @e[type=block_display,tag=whimc.clone_preview] run function whimc:barrelbot/clone/preview/age

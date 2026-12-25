@@ -12,6 +12,6 @@
         "bolt": {"entrypoint":"whimc:main"}
     },
     "pipeline": ["mecha"],
-    "output": "build",
+    "output": "legacy-build",
     "require": ["bolt", "bolt_expressions", "kmc.item", "kmc", "kmc.ui"]
 }

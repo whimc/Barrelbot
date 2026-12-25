@@ -1,2 +1,5 @@
+execute unless score @s whimc.barrelbot.puzzle_id matches 1.. run return 0
 scoreboard players operation $temp whimc.barrelbot.puzzle_id = @s whimc.barrelbot.puzzle_id
-execute at @e[type=text_display, tag=whimc.barrelbot.puzzle_manager, predicate=whimc:barrelbot/match_id] run particle dust{color:[0.647,0.267,1],scale:0.7} ~ ~1 ~ 0.01 0.15 0.01 0 3 force @s
+execute if score #slow_tick whimc.dummy matches 0 unless function whimc:barrelbot/puzzle_instance/unambiguous run return run title @s actionbar {text:"Check puzzle ID or load the source. Use Inspect Puzzle.",color:"yellow"}
+execute at @e[type=text_display,distance=0.., tag=whimc.barrelbot.puzzle_manager, predicate=whimc:barrelbot/match_id] run particle dust{color:[0.647,0.267,1],scale:0.7} ~ ~-0.15 ~ 0.07 0.07 0.07 0 2 force @s
+execute if score #slow_tick whimc.dummy matches 0 unless entity @s[tag=whimc.in_edit_menu] unless entity @s[tag=kmc.ui.prompted] if entity @e[type=text_display,distance=0..,tag=whimc.barrelbot.puzzle_manager,predicate=whimc:barrelbot/match_id] run title @s actionbar [{text:"Selected ",color:"light_purple"},{nbt:"text.extra[0]",interpret:true,entity:"@e[type=text_display,distance=0..,tag=whimc.barrelbot.puzzle_manager,predicate=whimc:barrelbot/match_id,limit=1]",color:"white"},{text:" #",color:"aqua"},{score:{name:"@s",objective:"whimc.barrelbot.puzzle_id"},color:"aqua"}]

@@ -3,27 +3,23 @@
     "requirement": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:location_check",
-            "predicate": {
-              "block": {
-                "blocks": [
-                  "minecraft:barrel"
-                ],
-                "components": {
-                  "minecraft:lock": {
-                    "predicates": {
-                      "minecraft:custom_name": {
-                        "text": "_LOCKTYPE: RUNNING_"
-                      }
-                    }
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": [
+                "minecraft:barrel"
+              ],
+              "components": {
+                "minecraft:lock": {
+                  "components": {
+                    "minecraft:custom_name": "_LOCKTYPE: RUNNING_"
                   }
                 }
               }
             }
           }
-        ]
+        }
       }
     }
   },

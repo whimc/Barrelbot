@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "data" / "whimc" / "functions" / "barrelbot" / "dev" / "give_dev_book.mcfunction"
-OUT = ROOT / "build" / "barrelbot_data_pack" / "data" / "whimc" / "function" / "barrelbot" / "dev" / "give_dev_book.mcfunction"
+OUT = ROOT / "legacy-build" / "barrelbot_data_pack" / "data" / "whimc" / "function" / "barrelbot" / "dev" / "give_dev_book.mcfunction"
 
 
 def escape_snbt_string(value: str) -> str:

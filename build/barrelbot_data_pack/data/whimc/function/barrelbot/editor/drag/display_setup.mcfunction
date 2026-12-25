@@ -1,7 +1,4 @@
 tag @s add whimc.node_display
-item replace entity @s container.0 with yellow_concrete
-data modify entity @s transformation.scale set value [0.5f, 0.5f, 0.5f]
-data modify entity @s transformation.translation set value [0.0f, 0.5f, 0.0f]
-data modify entity @s Glowing set value 1b
 scoreboard players operation @s whimc.barrelbot.puzzle_id = $temp whimc.barrelbot.puzzle_id
-ride @s mount @e[limit=1, type=interaction, tag=whimc.this_node]
+scoreboard players operation @s whimc.barrelbot.node_id = $temp whimc.barrelbot.node_id
+data merge entity @s {item:{id:"minecraft:yellow_concrete",count:1},Glowing:1b,glow_color_override:16768256,brightness:{sky:15,block:15},transformation:{scale:[0.55f,0.55f,0.55f]}}

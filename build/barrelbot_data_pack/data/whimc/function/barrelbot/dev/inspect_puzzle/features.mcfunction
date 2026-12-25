@@ -1,0 +1,6 @@
+$tellraw @s {text:"Bots $(bots)  ·  linked $(linked)  ·  dispensers $(dispensers)  ·  functions $(functions)  ·  Instructors $(instructors)",color:"aqua"}
+$execute if data storage whimc:diagnostics {manager:{goal:"defer"}} run tellraw @s {text:"Bot goals  ·  $(blue) light blue  ·  $(observer) observer  ·  remaining bots use lime",color:"white"}
+execute if data storage whimc:diagnostics {area:{bots:0}} run tellraw @s {text:"No ordinary bots found. Check the bounds and starting positions.",color:"yellow"}
+execute unless data storage whimc:diagnostics {area:{managers:1}} unless data storage whimc:diagnostics {area:{managers:0}} run tellraw @s {text:"Bounds contain multiple buttons. Separate overlapping puzzles before editing.",color:"yellow"}
+execute if score $diag_bad_bots whimc.dummy matches 1.. run tellraw @s [{score:{name:"$diag_bad_bots",objective:"whimc.dummy"},color:"yellow"},{text:" bots lack a positive bot ID. Check the world scoreboard before testing."}]
+execute if score $diag_bad_instructors whimc.dummy matches 1.. run tellraw @s [{text:"Check ",color:"red"},{score:{name:"$diag_bad_instructors",objective:"whimc.dummy"}},{text:" Instructor(s) for missing boxes, duplicate IDs or invalid bindings. Verify stock before rebinding.",color:"red"}]

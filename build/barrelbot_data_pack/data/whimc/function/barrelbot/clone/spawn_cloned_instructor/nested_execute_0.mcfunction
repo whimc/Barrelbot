@@ -1,3 +1,3 @@
-data modify block ~ ~ ~ Items set from storage whimc:storage Items
+data modify block ~ ~ ~ Items set from storage whimc:storage cloned_items
+scoreboard players operation @s whimc.barrelbot.puzzle_id = $new_id whimc.barrelbot.puzzle_id
 function whimc:barrelbot/no_smuggle/define_items
-data modify entity @s item.components."minecraft:container" set from storage whimc:storage Items

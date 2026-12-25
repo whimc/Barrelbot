@@ -11,5 +11,5 @@ execute store result storage whimc:storage stack_entry.y int 1 run data get stor
 execute store result storage whimc:storage stack_entry.z int 1 run data get storage whimc:storage Pos[2]
 scoreboard players set $dropped_block whimc.dummy 0
 execute positioned ^ ^ ^1 align xyz store success score $dropped_block whimc.dummy if entity @e[type=marker, tag=whimc.barrelbot.dropped_block, dx=0, dy=0, dz=0]
-execute if score $dropped_block whimc.dummy matches 1 run function whimc:barrelbot/instructions/grab/execute/nested_execute_0
+execute if score $dropped_block whimc.dummy matches 1 positioned ^ ^ ^1 align xyz run function whimc:barrelbot/instructions/grab/execute/nested_execute_0
 data modify storage whimc:storage marker_data.block_stack append from storage whimc:storage stack_entry

@@ -1,10 +1,6 @@
-scoreboard players operation $max_x whimc.dummy = $base_max_x whimc.dummy
-scoreboard players operation $max_y whimc.dummy = $base_max_y whimc.dummy
-scoreboard players operation $max_z whimc.dummy = $base_max_z whimc.dummy
-scoreboard players operation $min_x whimc.dummy = $base_min_x whimc.dummy
-scoreboard players operation $min_y whimc.dummy = $base_min_y whimc.dummy
-scoreboard players operation $min_z whimc.dummy = $base_min_z whimc.dummy
-execute at @s summon marker run function whimc:barrelbot/clone/propagate/get_position
+scoreboard players operation $new_id whimc.barrelbot.puzzle_id = @s whimc.barrelbot.puzzle_id
+execute on passengers run data modify entity @s data.success_function set from storage whimc:storage clone.success_function
 function whimc:barrelbot/clone/get_new_hitbox
-function whimc:barrelbot/manager/get_dimensions
-execute at @s run function whimc:barrelbot/clone/propagate/delete_old_entities with storage whimc:macro Pos
+execute on passengers run data modify entity @s data.clone_source_uuid set from storage whimc:clone source_uuid
+execute on passengers store result entity @s data.clone_source_id int 1 run scoreboard players get $source_puzzle_id whimc.dummy
+function whimc:barrelbot/puzzle_instance/register

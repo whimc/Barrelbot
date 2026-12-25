@@ -1,0 +1,3 @@
+# Only the selected copy can be replaced. Shrinking or shifting past its old edges would leave old features behind.
+$execute as @e[type=text_display,tag=whimc.barrelbot.puzzle_manager,scores={whimc.barrelbot.puzzle_id=$(id)},x=$(x),y=$(y),z=$(z),dx=0,dy=0,dz=0,limit=1] on passengers if entity @s[type=marker,tag=whimc.barrelbot.puzzle_storage] run function whimc:barrelbot/clone/safety/contain
+$execute unless data storage whimc:clone_guard target run data modify storage whimc:clone reason set value "Check puzzle #$(id) and its bounds. The new area must cover the entire old copy. Restore the previous size or move the copy first."

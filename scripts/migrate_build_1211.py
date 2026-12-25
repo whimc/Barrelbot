@@ -9,8 +9,8 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "build" / "barrelbot_data_pack" / "data"
-RES = ROOT / "build" / "barrelbot_resource_pack"
+DATA = ROOT / "legacy-build" / "barrelbot_data_pack" / "data"
+RES = ROOT / "legacy-build" / "barrelbot_resource_pack"
 
 PLURAL_DIRS = {
     "functions",
@@ -146,7 +146,7 @@ def migrate_resource_pack() -> None:
 
 def fix_datapack_metadata() -> None:
     write_pack_meta(
-        ROOT / "build" / "barrelbot_data_pack" / "pack.mcmeta",
+        ROOT / "legacy-build" / "barrelbot_data_pack" / "pack.mcmeta",
         "WHIMC Barrelbot Pack\nAuthor: Kobe Duda\nMinecraft 1.21.11",
         [94, 1],
     )

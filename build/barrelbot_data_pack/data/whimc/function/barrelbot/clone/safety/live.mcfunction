@@ -1,0 +1,3 @@
+# A boundary edit may be newer than the periodic registry refresh. An exact live match with
+# complete bounds was already checked by the marker scan, so do not block on its stale cache.
+$execute as @e[type=text_display,tag=whimc.barrelbot.puzzle_manager,scores={whimc.barrelbot.puzzle_id=$(id)},x=$(x),y=$(y),z=$(z),dx=0,dy=0,dz=0,nbt={UUID:$(uuid)},limit=1] on passengers if entity @s[type=marker,tag=whimc.barrelbot.puzzle_storage] if data entity @s data.bounding_box.min_x if data entity @s data.bounding_box.max_x if data entity @s data.bounding_box.min_y if data entity @s data.bounding_box.max_y if data entity @s data.bounding_box.min_z if data entity @s data.bounding_box.max_z run scoreboard players set $guard_hit whimc.dummy 0

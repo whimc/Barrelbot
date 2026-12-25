@@ -19,7 +19,7 @@ def read_version() -> str:
     if not VERSION_FILE.exists():
         raise FileNotFoundError(f"Missing version file: {VERSION_FILE}")
     version = VERSION_FILE.read_text(encoding="utf-8").strip()
-    if not re.fullmatch(r"\d+", version):
+    if not re.fullmatch(r"[1-9][0-9]*", version):
         raise ValueError(f"VERSION must be a positive integer, got: {version!r}")
     return version
 
@@ -31,13 +31,20 @@ def zip_pack(source: Path, archive: Path) -> None:
         raise FileNotFoundError(f"Missing pack.mcmeta in {source}")
 
     archive.parent.mkdir(parents=True, exist_ok=True)
-    if archive.exists():
-        archive.unlink()
 
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for path in sorted(source.rglob("*")):
+        files = [(path, path.relative_to(source)) for path in sorted(source.rglob("*"))]
+        files.append((ROOT / "LICENSE", Path("LICENSE")))
+        for path, name in files:
+            if any(part.startswith(".") for part in name.parts):
+                continue
+            if path.is_symlink():
+                raise ValueError(f"Unexpected symlink: {path}")
             if path.is_file():
-                zf.write(path, path.relative_to(source).as_posix())
+                # Fixed ZIP timestamps make the same input reproducible across checkouts.
+                info = zipfile.ZipInfo(name.as_posix())
+                info.external_attr = 0o100644 << 16
+                zf.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 
 
 def package_release(version: str, output_dir: Path) -> tuple[Path, Path]:
@@ -63,7 +70,7 @@ def main() -> int:
     args = parser.parse_args()
 
     version = args.version or read_version()
-    if not re.fullmatch(r"\d+", version):
+    if not re.fullmatch(r"[1-9][0-9]*", version):
         print(f"Invalid version: {version!r}", file=sys.stderr)
         return 1
 
@@ -73,8 +80,8 @@ def main() -> int:
         print(exc, file=sys.stderr)
         return 1
 
-    print(f"Created {data_zip.relative_to(ROOT)}")
-    print(f"Created {resource_zip.relative_to(ROOT)}")
+    print(f"Created {data_zip}")
+    print(f"Created {resource_zip}")
     return 0
 
 

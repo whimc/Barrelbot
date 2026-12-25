@@ -1,5 +1,6 @@
 {
   "values": [
-    "kmc:int/player_setup/id"
+    "kmc:int/player_setup/id",
+    "kmc:int/player_setup"
   ]
 }
