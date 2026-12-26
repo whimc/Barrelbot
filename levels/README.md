@@ -1,10 +1,14 @@
 # Barrelbot Classroom
 
+<p align="center"><img src="../docs/images/art/banner.png" width="640" alt="A smiling Barrelbot on WHIMC’s red comic banner"></p>
+
 [Download the classroom world](Barrelbot-Classroom-26.3.zip?raw=true) · [Student cards](Maryville-student-cards.pdf) · [Illustrated solutions](teacher-guide.md) · [Teacher PDF](Maryville-teacher-key.pdf)
 
 **Minecraft Java 26.3** · 25 playable stations · Barrelbot v16 included
 
 Start with four arrows in Maryville, then try a shared program that steers two bots down different paths. The world includes one copy of each of the 12 Maryville lessons, a working IF demonstration and 12 Puzzle Lab stations. The Lab has eight challenges, with two versions of Foggy Fork and solo practice copies of all three partner puzzles.
+
+[Watch the WHIMC trailer](https://www.youtube.com/watch?v=7PEeWMxOHKM) for a quick introduction.
 
 ## Play in singleplayer
 
